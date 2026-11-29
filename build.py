@@ -50,6 +50,12 @@ CALC_PATH = '/tools/rupee-inflation-calculator/'
 CAGR_PATH = '/tools/cagr-calculator/'
 TOOLS_PATH = '/tools/'
 GOAL_PATH = '/tools/goal-sip-planner/'
+EDU_PATH = '/tools/child-education-planner/'
+RET_PATH = '/tools/retirement-planner/'
+MAR_PATH = '/tools/child-marriage-planner/'
+HOME_PATH = '/tools/home-down-payment-planner/'
+GOAL_PAGES = [(GOAL_PATH, 'Goal SIP planner (all goals together)'), (EDU_PATH, 'Child education planner'), (RET_PATH, 'Retirement and financial freedom planner'),
+              (MAR_PATH, 'Child marriage planner'), (HOME_PATH, 'Home down payment planner')]
 AUTHOR_BIO = ('Manisha Aggarwal is an accounting professional based in New Delhi, India. Manisha runs Borrowed Hindsight as a hobby: '
               'to keep learning, to spread awareness, and to share true stories that motivate people to start, or start again.')
 
@@ -71,6 +77,7 @@ function fresh(){return {v:2,at:0,name:'',age:30,kids:[],sel:{},g:[],s:0,c:0,cap
 var S=fresh();
 try{var h=location.hash.match(/^#p=(.+)$/);if(h){var o=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(h[1])))));if(o&&o.v==2&&o.g){S=o;S.at=steps().length-1;}}
 else{var ls=JSON.parse(localStorage.getItem(KEY)||'null');if(ls&&ls.v==2)S=ls;}}catch(e){}
+var PRE=W.getAttribute('data-preset');if(PRE&&T[PRE]&&!/^#p=/.test(location.hash)&&!S.sel[PRE]){S.sel[PRE]=true;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function num(v,d){v=parseFloat(v);return isFinite(v)?v:d;}
 function inr(x){return '₹'+Math.round(x).toLocaleString('en-IN');}
@@ -112,12 +119,12 @@ if(t=='home'&&pp<1){x.loan=full*(1-pp);x.emi=emi(x.loan,num(g.lr,8.5),num(g.lt,2
 for(j=0;j<cnt;j++)x.P.push({y:y+j,fv:a*1e5*pp/cnt*Math.pow(1+i,n+j)});}
 return x;}
 function solo(g){var x=pays(g),mr=mrate(gr(g)),s=Math.max(0,num(S.u,0))/100,o={x:x,fv:0,f:0,st:0,late:0};x.P.forEach(function(p){var n=p.y-Y0;o.fv+=p.fv;if(n>=1){o.f+=p.fv/sipFactor(n,mr,0);o.st+=p.fv/sipFactor(n,mr,s);}else o.late+=p.fv;});return o;}
-function plan(){var r=num(S.r,10)/100,s=Math.max(0,num(S.u,0))/100,goals=[],P=[];
+function plan(dl){dl=dl||0;var r=num(S.r,10)/100,s=Math.max(0,num(S.u,0))/100,goals=[],P=[];
 S.g.forEach(function(g,ix){var x=pays(g);if(x.err)return;var G={g:g,ix:ix,nm:gname(g),x:x,y:x.y,y2:x.y2,n:x.n,fv:0,gap:0,f:0,st:0,bcf:null,mr:mrate(gr(g))};goals.push(G);x.P.forEach(function(p){P.push({G:G,y:p.y,fv:p.fv});});});
 P.sort(function(a,b){return a.y-b.y||a.G.ix-b.G.ix;});
 var bal=Math.max(0,num(S.s,0))*1e5,last=Y0,o={goals:goals,P:P,F:0,ST:0,need:0,cov:0,late:0,r:r,s:s};
 P.forEach(function(p){var G=p.G,n=p.y-Y0;bal*=Math.pow(1+r,p.y-last);last=p.y;if(G.bcf===null)G.bcf=bal;var use=Math.min(bal,p.fv),gap=p.fv-use;bal-=use;
-G.fv+=p.fv;G.gap+=gap;o.need+=p.fv;o.cov+=use;p.f=p.st=0;if(gap>0.5){if(n>=1){p.f=gap/sipFactor(n,G.mr,0);p.st=gap/sipFactor(n,G.mr,s);}else o.late+=gap;}
+G.fv+=p.fv;G.gap+=gap;o.need+=p.fv;o.cov+=use;p.f=p.st=0;if(gap>0.5){if(n-dl>=1){p.f=gap/sipFactor(n-dl,G.mr,0);p.st=gap/sipFactor(n-dl,G.mr,s);}else o.late+=gap;}
 G.f+=p.f;G.st+=p.st;o.F+=p.f;o.ST+=p.st;});
 goals.sort(function(a,b){return a.y-b.y||a.ix-b.ix;});o.start=s>0?o.ST:o.F;return o;}
 function tryWith(fn){var bk=S;S=JSON.parse(JSON.stringify(bk));fn(S);var o=plan();S=bk;return o;}
@@ -129,7 +136,10 @@ var b=tryWith(d);if(need-b.start>1)out.push({t:'Move “'+esc(G.nm)+'” 2 years
 var c=function(z){var h=z.g[ix];h.a=Math.round(num(h.a,0)*0.8*100)/100;};var cc=tryWith(c);if(need-cc.start>1)out.push({t:g.t=='fi'?'Plan to spend 20% less each month after you stop working':g.t=='par'?'Plan 20% less monthly support for “'+esc(G.nm)+'”':'Aim for a 20% smaller budget for “'+esc(G.nm)+'”',save:need-cc.start,f:c});});
 out.sort(function(a,b){return b.save-a.save;});return out.slice(0,4);}
 /* ---- building blocks ---- */
-function inp(attr,v,o){o=o||{};return '<span class="wz-in">'+(o.pre?'<b>'+o.pre+'</b>':'')+'<input '+attr+' type="'+(o.text?'text':'number')+'"'+(o.text?' maxlength="40"':' inputmode="decimal" step="any"')+(o.ph!=null?' placeholder="'+esc(o.ph)+'"':'')+' value="'+esc(v)+'">'+(o.suf?'<i>'+o.suf+'</i>':'')+'</span>';}
+function inp(attr,v,o){o=o||{};var ec=o.suf&&/lakh/.test(o.suf)?'lakh':o.pre?'rs':'';return (ec?'<span class="wz-inw">':'')+'<span class="wz-in">'+(o.pre?'<b>'+o.pre+'</b>':'')+'<input '+attr+' type="'+(o.text?'text':'number')+'"'+(o.text?' maxlength="40"':' inputmode="decimal" step="any"')+(o.ph!=null?' placeholder="'+esc(o.ph)+'"':'')+' value="'+esc(v)+'">'+(o.suf?'<i>'+o.suf+'</i>':'')+'</span>'+(ec?'<span class="wz-echo" data-echo="'+ec+'"></span></span>':'');}
+function words(x){if(x>=1e7)return '\u20b9'+(x/1e7).toLocaleString('en-IN',{maximumFractionDigits:2})+' crore';if(x>=1e5)return '\u20b9'+(x/1e5).toLocaleString('en-IN',{maximumFractionDigits:2})+' lakh';return inr(x);}
+function echo(){W.querySelectorAll('.wz-echo').forEach(function(e){var i=e.parentNode.querySelector('input'),v=parseFloat(i&&i.value);if(!(v>0)){e.textContent='';return;}
+e.textContent=e.getAttribute('data-echo')=='lakh'?'= '+inr(v*1e5)+(v*1e5>=1e7?' ('+words(v*1e5)+')':''):(v>=1e5?'= '+words(v):'');});}
 function q(label,field,help){return '<div class="wz-q"><label><span class="wz-ql">'+label+'</span>'+field+'</label>'+(help?'<p class="wz-help">'+help+'</p>':'')+'</div>';}
 function G(ix,k){return 'data-g="'+ix+'" data-k="'+k+'"';}
 function slider(ix,k,min,max,v){return '<div class="wz-slide"><input type="range" '+G(ix,k)+' min="'+min+'" max="'+max+'" step="1" value="'+v+'"><output id="wz-when" aria-live="polite"></output></div>';}
@@ -137,14 +147,14 @@ function adv(ix,g,extra){var x=T[g.t];return '<details class="wz-adv"><summary>F
 +q('How fast will this cost rise?',inp(G(ix,'i'),g.i,{suf:'% a year'}),'Our starting point: '+x.i+'% a year.'+(g.t=='edu'||g.t=='sch'?' Education costs in India have usually risen faster than everyday prices.':g.t=='par'?' Health care costs usually rise faster than everyday prices.':''))
 +q('Expected return on money saved for this goal',inp(G(ix,'r'),g.r==null?'':g.r,{suf:'% a year',ph:num(S.r,10)}),'Leave empty to use your overall '+num(S.r,10)+'%. For a goal less than 5 years away, money usually sits in safer funds: 6% to 7% is more realistic.')+'</details>';}
 /* ---- steps ---- */
-function stepYou(){return '<p class="wz-kick">Step 1 · You</p><h2>First, a little about you.</h2><p class="wz-lead">Your age lets us show how old you will be when each goal arrives.</p>'
+function stepYou(){return '<p class="wz-kick">About you</p><h2>First, a little about you.</h2><p class="wz-lead">Your age lets us show how old you will be when each goal arrives.</p>'
 +q('What should we call you? <em>(optional)</em>',inp('data-s="name"',S.name,{text:1,ph:'Your first name'}),'Used only to title your plan and PDF.')
 +q('How old are you today?',inp('data-s="age"',S.age,{suf:'years'}));}
 function stepKids(){var r='';S.kids.forEach(function(k,i){r+='<div class="wz-kid"><span class="wz-in"><input data-kid="'+i+'" data-k="n" type="text" maxlength="30" placeholder="Child '+(i+1)+'’s name" value="'+esc(k.n)+'"></span><span class="wz-in"><input data-kid="'+i+'" data-k="b" type="number" inputmode="numeric" aria-label="Birth year" value="'+esc(k.b)+'"><i>born</i></span><button type="button" class="wz-x" data-delkid="'+i+'" aria-label="Remove child">×</button></div>';});
-return '<p class="wz-kick">Step 2 · Family</p><h2>Do you have children, or plan to?</h2><p class="wz-lead">Add each child with the year they were born. Planning one? Add the year you expect. Their school years, higher education and wedding are all timed from it.</p>'
+return '<p class="wz-kick">Your family</p><h2>Do you have children, or plan to?</h2><p class="wz-lead">Add each child with the year they were born. Planning one? Add the year you expect. Their school years, higher education and wedding are all timed from it.</p>'
 +r+'<button type="button" class="wz-add" data-addkid>+ Add '+(S.kids.length?'another':'a')+' child</button>'+(S.kids.length?'':'<p class="wz-help">No children, or not planning yet? Just press Next.</p>');}
 function stepPick(){var t='';ORDER.forEach(function(k){var x=T[k],off=x.ch&&!S.kids.length;t+='<button type="button" class="wz-tile'+(S.sel[k]&&!off?' on':'')+'" data-tile="'+k+'"'+(off?' disabled':'')+' aria-pressed="'+(S.sel[k]&&!off?'true':'false')+'"><span class="wz-emo">'+x.e+'</span><b>'+x.l+'</b><small>'+(off?'Add a child in step 2 first':x.ch?x.d+', for each child':x.d)+'</small></button>';});
-return '<p class="wz-kick">Step 3 · Dreams</p><h2>What must your money make possible?</h2><p class="wz-lead">Picture the next 20 years. The home, the school fees, the wedding, the day you stop working because you choose to. Tap everything that matters to you.</p><div class="wz-tiles">'+t+'</div><p class="wz-err" id="wz-err" hidden>Choose at least one goal to plan.</p>';}
+return '<p class="wz-kick">Your dreams</p><h2>What must your money make possible?</h2><p class="wz-lead">Picture the next 20 years. The home, the school fees, the wedding, the day you stop working because you choose to. Tap everything that matters to you.</p><div class="wz-tiles">'+t+'</div><p class="wz-err" id="wz-err" hidden>Choose at least one goal to plan.</p>';}
 function costQ(ix,g,label,help){return q(label,inp(G(ix,'a'),g.a,{pre:'₹',suf:'lakh'}),help);}
 function stepGoal(ix){var g=S.g[ix],x=T[g.t],nG=S.g.length,head='<p class="wz-kick">Goal '+(ix+1)+' of '+nG+' · '+x.e+' '+esc(x.l)+'</p>',b='';
 var yn=Math.max(1,Math.min(40,num(g.y,Y0+5)-Y0)),when=function(l){return q(l,slider(ix,'yn',1,40,yn));},kn=esc(kname(g));
@@ -219,12 +229,27 @@ fit='<div class="wz-fit'+(ok?' ok':'')+'"><h3>'+(ok?'Good news: this plan fits y
 :'<p>That leaves a gap of <b>'+inr(o.start-cap)+'</b> a month. You don’t have to give up a dream. Try one of these and watch the number change:</p><ul class="wz-ideas">'+id.map(function(d,k){return '<li><span>'+d.t+'</span><b>saves '+inr(d.save)+' a month</b><button type="button" class="wz-btn sm" data-idea="'+k+'">Apply</button></li>';}).join('')+'</ul>')+'</div>';W._ideas=id;}
 var cur=c>0?(c>=o.start-0.5?'<p class="wz-ok">Your current SIP of '+inr(c)+' is enough'+(o.s>0?' if you step it up every year':'')+'. Well done.</p>':'<p class="wz-bad">You invest '+inr(c)+' a month now: '+inr(o.start-c)+' a month short'+(o.s>0?' of the step-up plan':'')+'.</p>'):'';
 var sh=sched(o),tb=calcRows(o);
-return '<p class="wz-kick">'+nm+' plan</p>'+h+cur+fit+(tl?'<h3>Your journey, goal by goal</h3><ol class="wz-tl">'+tl+'</ol>':'')
+return '<p class="wz-kick">'+nm+' plan</p>'+h+cur+fit+(o.F>0.5?chartBox(o)+insights(o):'')+(tl?'<h3>Your journey, goal by goal</h3><ol class="wz-tl">'+tl+'</ol>':'')
 +'<button type="button" class="wz-add" data-addgoal>+ Add another goal</button>'
 +(sh?'<details class="wz-more"><summary>How your SIP changes as goals are reached</summary><div class="tablewrap"><table class="ctable"><thead><tr><th>Years</th><th>Fixed SIP</th>'+(o.s>0?'<th>Step-up SIP</th>':'')+'<th>Paying for</th></tr></thead><tbody>'+sh+'</tbody></table></div></details>':'')
 +(tb?'<details class="wz-more"><summary>See the full calculation</summary><div class="tablewrap"><table class="ctable gtab"><thead><tr><th>Goal</th><th>Year</th><th>Years left</th><th>Savings carried forward</th><th>Needed on the day</th><th>Gap after savings</th><th>Fixed SIP</th>'+(o.s>0?'<th>Step-up SIP (start)</th>':'')+'</tr></thead><tbody>'+tb+'</tbody></table></div><p class="wz-help">Assumes '+(o.r*100).toFixed(1)+'% a year on your savings unless you set a rate for a goal. Savings pay for the earliest goals first; what is left carries forward.</p></details>':'')
 +'<div class="wz-sharebox"><h3>Keep it, and share it with the people it’s for</h3><p>Your spouse, your parents, your children. Download a PDF of your plan, or send a link that opens it with your numbers so they can try their own.</p><div class="wz-shares"><button type="button" class="wz-btn" data-share="pdf">Download PDF</button><button type="button" class="wz-btn wa" data-share="wa">Share on WhatsApp</button><button type="button" class="wz-btn ghost" data-share="native" hidden>Share…</button><button type="button" class="wz-btn ghost" data-share="copy">Copy link</button></div></div>'
 +'<p class="wz-restart"><button type="button" class="wz-link" data-restart>Start a new plan</button></p>';}
+function yearly(o){var last=Y0;o.P.forEach(function(p){if(p.f&&p.y>last)last=p.y;});var a=[];for(var yr=Y0;yr<last;yr++){var f=0,st=0,gs=[];o.P.forEach(function(p){if(p.f&&p.y>yr){f+=p.f;st+=p.st;}if(p.y==yr+1&&p.f&&gs.indexOf(p.G.nm)<0)gs.push(p.G.nm);});a.push({y:yr,f:f,st:st*Math.pow(1+o.s,yr-Y0),g:gs});}return a;}
+function short(x){if(x>=1e7)return '\u20b9'+(x/1e7).toFixed(1)+'Cr';if(x>=1e5)return '\u20b9'+(x/1e5).toFixed(1)+'L';if(x>=1e3)return '\u20b9'+Math.round(x/1e3)+'k';return '\u20b9'+Math.round(x);}
+function chartSvg(o,mode){var a=yearly(o),k=mode=='st'&&o.s>0?'st':'f';if(!a.length)return '';var mx=0;a.forEach(function(d){mx=Math.max(mx,d[k]);});if(!(mx>0))return '';
+var Wd=Math.max(300,Math.min(640,(W.clientWidth||640)-60)),H=Wd<480?200:230,L=52,R=8,Tp=16,B=28,iw=Wd-L-R,ih=H-Tp-B,bw=iw/a.length,gp=Math.min(4,bw*0.25),st=Math.pow(10,Math.floor(Math.log10(mx))),step=[1,2,2.5,5,10].map(function(m){return m*st;}).filter(function(v){return mx/v<=4;})[0]||st*10,top=Math.ceil(mx/step)*step,sv='';
+for(var t=0;t<=top+0.1;t+=step){var yy=Tp+ih-ih*t/top;sv+='<line x1="'+L+'" x2="'+(Wd-R)+'" y1="'+yy+'" y2="'+yy+'" class="gl"/><text x="'+(L-6)+'" y="'+(yy+4)+'" text-anchor="end" class="ax">'+short(t)+'</text>';}
+a.forEach(function(d,i){var v=d[k],hh=Math.max(v>0?2:0,ih*v/top),x=L+i*bw+gp/2,w=Math.max(1,bw-gp),y=Tp+ih-hh,r=Math.min(4,w/2,hh);
+var tip=(i==0?'This year':d.y)+': '+inr(v)+' a month'+(d.g.length?' \u00b7 last year for '+d.g.join(', '):'');
+sv+='<g class="bar" tabindex="0"><title>'+esc(tip)+'</title><rect x="'+(L+i*bw)+'" y="'+Tp+'" width="'+bw+'" height="'+ih+'" class="hit"/><path d="M'+x+','+(y+hh)+'V'+(y+r)+'q0,-'+r+' '+r+',-'+r+'h'+(w-2*r)+'q'+r+',0 '+r+','+r+'V'+(y+hh)+'z" class="bm"/></g>';
+if(i==0||i==a.length-1||(a.length>12&&i%(Wd<480?8:5)==0&&i<a.length-4))sv+='<text x="'+(L+i*bw+bw/2)+'" y="'+(H-8)+'" text-anchor="middle" class="ax">'+d.y+'</text>';});
+return '<svg viewBox="0 0 '+Wd+' '+H+'" role="img" aria-label="Monthly SIP each year, from '+inr(a[0][k])+' now">'+sv+'</svg>';}
+function chartBox(o){var m=W._cm||(o.s>0?'st':'f');return '<div class="wz-chart"><div class="wz-ch-head"><h3>Your monthly SIP, year by year</h3>'+(o.s>0?'<div class="wz-seg" role="group" aria-label="SIP type"><button type="button" data-cm="f" aria-pressed="'+(m=='f')+'">Fixed</button><button type="button" data-cm="st" aria-pressed="'+(m=='st')+'">Step-up</button></div>':'')+'</div><p class="wz-help">'+(m=='st'&&o.s>0?'Your SIP rises '+(o.s*100).toFixed(0)+'% each year, and drops each time a goal is reached.':'The same amount each month, dropping each time a goal is reached.')+' Hover or tap a bar for details.</p><div id="wz-chart">'+chartSvg(o,m)+'</div><p class="wz-tip" id="wz-tip" aria-live="polite"></p></div>';}
+function insights(o){var r1=plan(1),r3=plan(3),lo=tryWith(function(z){z.r=num(z.r,10)-2;z.g.forEach(function(g){if(g.r!=null&&g.r!=='')g.r=num(g.r,10)-2;});}),hi=tryWith(function(z){z.g.forEach(function(g){g.i=num(g.i,6)+2;});});
+var pc=function(a){return '<em>'+(a>=o.F?'+':'')+Math.round((a/o.F-1)*100)+'%</em>';},row=function(l,a,late){return '<li><span>'+l+'</span><b>'+inr(a)+'</b>'+pc(a)+(late>o.late+0.5?'<small>'+big(late-o.late)+' of goals would come too soon to save for</small>':'')+'</li>';};
+return '<div class="wz-ins"><div><h3>The cost of waiting</h3><p class="wz-help">Fixed monthly SIP if you start\u2026</p><ul><li class="now"><span>This month</span><b>'+inr(o.F)+'</b></li>'+row('A year from now',r1.F,r1.late)+row('3 years from now',r3.F,r3.late)+'</ul></div>'
++'<div><h3>What if things go worse?</h3><p class="wz-help">Fixed monthly SIP if\u2026</p><ul><li class="now"><span>Your plan</span><b>'+inr(o.F)+'</b></li>'+row('Returns are 2% lower',lo.F,lo.late)+row('Prices rise 2% faster',hi.F,hi.late)+'</ul></div></div>';}
 function sched(o){var ys=[];o.P.forEach(function(p){if(p.f&&ys.indexOf(p.y)<0)ys.push(p.y);});ys.sort(function(a,b){return a-b;});if(ys.length<2)return '';
 var seg=[],from=Y0;ys.forEach(function(y){var a=0,b=0,nmz=[];o.P.forEach(function(p){if(p.f&&p.y>from){a+=p.f;b+=p.st;if(nmz.indexOf(p.G.nm)<0)nmz.push(p.G.nm);}});
 var key=nmz.join('|'),L=seg[seg.length-1],sa=b*Math.pow(1+o.s,from-Y0),se=b*Math.pow(1+o.s,y-1-Y0);
@@ -253,10 +278,11 @@ var img=el.querySelector('img');var go2=function(){window.print();setTimeout(don
 function render(){var st=steps();if(S.at>=st.length)S.at=st.length-1;if(S.at<0)S.at=0;var s=st[S.at],body;
 body=s=='you'?stepYou():s=='kids'?stepKids():s=='pick'?stepPick():s=='money'?stepMoney():s=='plan'?stepPlan():stepGoal(s);
 var pct=Math.round(S.at/(st.length-1)*100);
-W.innerHTML='<div class="wz-bar" role="progressbar" aria-label="Progress" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+pct+'%"></span></div><div class="wz-step">'+body+'</div>'
-+(s=='plan'?'<div class="wz-nav"><button type="button" class="wz-btn ghost" data-nav="-1">← Back</button></div>':'<div class="wz-nav">'+(S.at>0?'<button type="button" class="wz-btn ghost" data-nav="-1">← Back</button>':'<span></span>')+'<button type="button" class="wz-btn" data-nav="1">'+(st[S.at+1]=='plan'?'See my plan →':'Next →')+'</button></div>');
+if(s=='plan')S.ret=false;
+W.innerHTML='<div class="wz-bar" role="progressbar" aria-label="Progress" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+pct+'%"></span></div>'+(s=='plan'?'':'<p class="wz-count">Step '+(S.at+1)+(S.at>2?' of '+(st.length-1):'')+'</p>')+'<div class="wz-step">'+body+'</div>'
++(s=='plan'?'<div class="wz-nav"><button type="button" class="wz-btn ghost" data-nav="-1">← Back</button></div>':'<div class="wz-nav">'+(S.at>0?'<button type="button" class="wz-btn ghost" data-nav="-1">← Back</button>':'<span></span>')+(S.ret&&st[S.at+1]!='plan'&&S.at>2?'<button type="button" class="wz-btn ghost" data-toplan>Back to my plan</button>':'')+'<button type="button" class="wz-btn" data-nav="1">'+(st[S.at+1]=='plan'?'See my plan →':'Next →')+'</button></div>');
 if(s=='plan'){var nb=W.querySelector('[data-share=native]');if(nb&&navigator.share)nb.hidden=false;}
-live();save();}
+live();echo();save();}
 function live(){var st=steps()[S.at];if(typeof st!='number')return;var g=S.g[st],o=solo(g),s=Math.max(0,num(S.u,0))/100,el=document.getElementById('wz-live'),w=document.getElementById('wz-when');
 if(w){if(g.t=='fi'){var n=Math.round(num(g.k,50))-age();w.innerHTML='At <b>'+Math.round(num(g.k,50))+'</b> · in '+(Y0+n)+', '+n+' years from now';}else{var yn=Math.round(num(g.y,Y0+5)-Y0);w.innerHTML='In <b>'+Math.round(num(g.y,Y0+5))+'</b> · '+yn+' year'+(yn==1?'':'s')+' from now, you will be '+(age()+yn);}}
 if(!el)return;var x=o.x;if(x.err){el.innerHTML='<p class="wz-bad">'+x.err+'</p>';return;}
@@ -274,14 +300,18 @@ W.addEventListener('input',function(e){var t=e.target,k=t.getAttribute('data-k')
 if(t.hasAttribute('data-s'))S[t.getAttribute('data-s')]=v;
 else if(t.hasAttribute('data-kid'))S.kids[+t.getAttribute('data-kid')][k]=v;
 else if(t.hasAttribute('data-g')){var g=S.g[+t.getAttribute('data-g')];if(k=='yn')g.y=Y0+(+v);else if(k=='r'&&v==='')delete g.r;else g[k]=v;}
-live();save();});
+live();echo();save();});
+W.addEventListener('mouseover',function(e){var g=e.target.closest&&e.target.closest('.bar');var tp=document.getElementById('wz-tip');if(g&&tp)tp.textContent=g.querySelector('title').textContent;});
+W.addEventListener('focusin',function(e){var g=e.target.closest&&e.target.closest('.bar');var tp=document.getElementById('wz-tip');if(g&&tp)tp.textContent=g.querySelector('title').textContent;});
 W.addEventListener('keydown',function(e){if(e.key=='Enter'&&e.target.tagName=='INPUT'&&steps()[S.at]!='plan'){e.preventDefault();next();}});
 W.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
 if(b.hasAttribute('data-nav')){if(+b.getAttribute('data-nav')>0)next();else go(S.at-1);}
 else if(b.hasAttribute('data-addkid')){S.kids.push({n:'',b:Y0});render();var r=W.querySelectorAll('.wz-kid input[data-k=n]');if(r.length)r[r.length-1].focus();}
 else if(b.hasAttribute('data-delkid')){var di=+b.getAttribute('data-delkid');S.kids.splice(di,1);S.g=S.g.filter(function(g){return !T[g.t].ch||g.c!=di;});S.g.forEach(function(g){if(T[g.t].ch&&g.c>di)g.c--;});render();}
 else if(b.hasAttribute('data-tile')){var k=b.getAttribute('data-tile');S.sel[k]=!S.sel[k];b.classList.toggle('on',!!S.sel[k]);b.setAttribute('aria-pressed',S.sel[k]?'true':'false');var er=document.getElementById('wz-err');if(er)er.hidden=true;save();}
-else if(b.hasAttribute('data-goto'))go(+b.getAttribute('data-goto'));
+else if(b.hasAttribute('data-goto')){S.ret=true;go(+b.getAttribute('data-goto'));}
+else if(b.hasAttribute('data-toplan')){go(steps().length-1);}
+else if(b.hasAttribute('data-cm')){W._cm=b.getAttribute('data-cm');var cb=W.querySelector('.wz-chart');if(cb){var t=document.createElement('div');t.innerHTML=chartBox(plan());cb.parentNode.replaceChild(t.firstChild,cb);}}
 else if(b.hasAttribute('data-idea')){var d=(W._ideas||[])[+b.getAttribute('data-idea')];if(d){d.f(S);render();var f=W.querySelector('.wz-fit');if(f)f.scrollIntoView({behavior:'smooth',block:'center'});}}
 else if(b.hasAttribute('data-addgoal')){S.sel.oth=true;S.g.push(newGoal('oth'));go(3+S.g.length-1);}
 else if(b.hasAttribute('data-restart')){if(confirm('Clear this plan and start again?')){S=fresh();history.replaceState(null,'',location.pathname);go(0);}}
@@ -307,7 +337,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 if(a.closest('.share')){ev('share',{method:a.tagName==='BUTTON'?'copy_link':a.textContent.trim().toLowerCase(),content_type:'story',item_id:path});return}
 if(/instagram\\.com|youtube\\.com/.test(h)){ev('video_click',{platform:/youtube/.test(h)?'youtube':'instagram',link_location:a.closest('.reel')?'story_video':a.closest('.reelmini')?'story_video_mini':a.closest('footer')?'footer':a.closest('header.top')?'header':'other',page_path:path})}},true);
 var l=document.getElementById('lesson');if(l&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(x){if(x[0].isIntersecting){ev('story_read',{page_path:path});o.disconnect()}});o.observe(l)}
-var c=document.getElementById('calc');if(c){var d=0;c.addEventListener('input',function(){if(d)return;d=1;ev('calculator_use',{calculator:/cagr/.test(path)?'cagr':/goal/.test(path)?'goal':'inflation'})})}});</script>'''
+var c=document.getElementById('calc');if(c){var d=0;c.addEventListener('input',function(){if(d)return;d=1;ev('calculator_use',{calculator:/cagr/.test(path)?'cagr':/planner/.test(path)?'goal':'inflation'})})}});</script>'''
 ADSENSE_CLIENT = 'ca-pub-8424876803254841'
 
 # Parent category: Stories. Child categories: slug -> (name, one-line description, colour, written introduction).
@@ -722,7 +752,7 @@ def story_page(s, prev_s, next_s, related):
                          if money.get('borrow') else '')
                       + (f'<p>{para(money["close"])}</p>' if money.get('close') else '')
                       + (f'<p class="mnote">{E(money["note"])}</p>' if money.get('note') else '')
-                      + f'<p class="mtry">Try it yourself: <a href="{CALC_PATH}">inflation calculator</a> · <a href="{CAGR_PATH}">growth-rate (CAGR) calculator</a></p></section>')
+                      + f'<p class="mtry">Try it yourself: <a href="{CALC_PATH}">inflation calculator</a> · <a href="{CAGR_PATH}">growth-rate (CAGR) calculator</a> · <a href="{GOAL_PATH}">goal SIP planner</a></p></section>')
     photo = s.get('photo')
     photo_html = (f'<figure class="photo"><img src="{E(photo["url"])}" alt="{E(s["title"])}" loading="lazy"><figcaption>Photo: '
                   f'<a href="{E(photo["page"])}" rel="nofollow noopener">{E(photo.get("credit") or "Wikimedia Commons")}</a>, {E(photo.get("license", ""))}, via Wikimedia Commons</figcaption></figure>') if photo else ''
@@ -1028,72 +1058,192 @@ o.innerHTML='<b>CAGR: about '+(r*100).toFixed(1)+'% a year.</b><span>The value '
               {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in cagr_faqs]},
               crumbs([('Home', '/'), ('Calculators', TOOLS_PATH), ('CAGR calculator', CAGR_PATH)])]))
 
-    # ---------- goal SIP planner ----------
+    # ---------- goal SIP planner and its goal pages ----------
+    # The same maths as the planner script (GOAL_JS), so every number on these pages matches what the planner shows.
     def sip_needed(fv, n, r, s=0.0):
         mr = (1 + r) ** (1 / 12) - 1
         f = sum((1 + s) ** (j // 12) * (1 + mr) ** (n * 12 - j) for j in range(n * 12))
         return fv / f
+    def retire_fund(monthly_today, n, infl=0.06, years=30, post=0.08):
+        e = monthly_today * (1 + infl) ** n
+        gi, rp = (1 + infl) ** (1 / 12) - 1, (1 + post) ** (1 / 12) - 1
+        return sum(e * ((1 + gi) / (1 + rp)) ** k for k in range(years * 12)), e
     def lakh_cr(x):
         return f'₹{x / 1e7:.2f} crore' if x >= 1e7 else f'₹{x / 1e5:.1f} lakh'
+    def table(head, rows):
+        return ('<div class="tablewrap"><table class="ctable"><thead><tr>' + ''.join(f'<th>{h}</th>' for h in head) + '</tr></thead><tbody>'
+                + ''.join('<tr><th scope="row">' + r[0] + '</th>' + ''.join(f'<td>{c}</td>' for c in r[1:]) + '</tr>' for r in rows) + '</tbody></table></div>')
     gy = int(TODAY[:4])
+    upd = dt.date.fromisoformat(TODAY).strftime('%-d %B %Y')
     ex_n = 2024 + 18 - gy
     ex_fv = 1e7 * 1.10 ** ex_n
     ex_sip, ex_sip_up = sip_needed(ex_fv, ex_n, 0.10), sip_needed(ex_fv, ex_n, 0.10, 0.10)
+    # quick-answer tables (answer-first content for search engines and AI assistants)
+    t_crore = table(['Years to goal', 'SIP at 10% return', 'SIP at 12% return', 'Step-up SIP at 12% (first month, +10% a year)'],
+                    [[f'{n} years', inr(sip_needed(1e7, n, .10)), inr(sip_needed(1e7, n, .12)), inr(sip_needed(1e7, n, .12, .10))] for n in (5, 10, 15, 20, 25)])
+    def edu_row(c):
+        return [lakh_cr(c)] + [f'{lakh_cr(c * 1.10 ** n)}<br><small>SIP {inr(sip_needed(c * 1.10 ** n, n, .10))}</small>' for n in (10, 15, 18)]
+    t_edu = table(['Course cost today', 'In 10 years', 'In 15 years', 'In 18 years'], [edu_row(c) for c in (25e5, 50e5, 1e7)])
+    def ret_row(m):
+        return [inr(m) + ' a month'] + [f'{lakh_cr(retire_fund(m, n)[0])}<br><small>SIP {inr(sip_needed(retire_fund(m, n)[0], n, .10))}</small>' for n in (15, 20, 25)]
+    t_ret = table(['Household spending today', 'Retire in 15 years', 'Retire in 20 years', 'Retire in 25 years'], [ret_row(m) for m in (50000, 100000, 200000)])
+    def mar_row(c):
+        return [lakh_cr(c)] + [f'{lakh_cr(c * 1.07 ** n)}<br><small>SIP {inr(sip_needed(c * 1.07 ** n, n, .10))}</small>' for n in (15, 20, 25)]
+    t_mar = table(['Wedding budget today', 'In 15 years', 'In 20 years', 'In 25 years'], [mar_row(c) for c in (20e5, 30e5, 50e5)])
+    def home_row(c):
+        return [lakh_cr(c)] + [f'{lakh_cr(c * 1.07 ** n * .2)}<br><small>SIP {inr(sip_needed(c * 1.07 ** n * .2, n, .10))}</small>' for n in (3, 5, 7)]
+    t_home = table(['Home price today', 'Buy in 3 years', 'Buy in 5 years', 'Buy in 7 years'], [home_row(c) for c in (50e5, 1e7, 2e7)])
+    r50, e50 = retire_fund(100000, 18)
     goal_rates = [('Child\'s education (school fees, college, professional courses)', '8% to 10%'), ('Child\'s marriage', '6% to 8%'),
-                  ('Buying a home', '6% to 8%'), ('Buying a car', '5% to 6%'), ('Monthly household expenses (retirement)', '6%')]
+                  ('Buying a home', '6% to 8%'), ('Buying a car', '5% to 6%'), ('Parents\' health care and support', '8% to 10%'), ('Monthly household expenses (retirement)', '6%')]
     goal_rate_rows = ''.join(f'<tr><th scope="row">{E(a)}</th><td>{b}</td></tr>' for a, b in goal_rates)
-    goal_faqs = [
-        ('How much SIP do I need for my child\'s education?', f'Start with today\'s cost of the course, then grow it by education inflation until the year your child will start it. For example, a ₹1 crore commercial pilot course for a child born in 2024 who starts at 18 would cost about {lakh_cr(ex_fv)} in {2024 + 18} at 10% a year. At a 10% return, that needs a monthly SIP of about {inr(ex_sip)} from {gy}, or about {inr(ex_sip_up)} to begin with if you raise the SIP by 10% every year.'),
-        ('How do I decide what my child\'s wedding will cost?', 'Imagine your child is getting married today. Think of a wedding you attended whose scale and budget you liked, and estimate what a wedding like that would cost this year, including the venue, food, clothes, jewellery and gifts. Enter that amount; the planner adds the price rise until the wedding year.'),
-        ('Why does the planner fund the earliest goal first?', 'The money you have already saved is used for goals in date order, the way most families spend it. Whatever is left after one goal stays invested and carries forward to the next. Any gap is covered by a separate SIP that runs only until that goal\'s year.'),
-        ('How is the retirement or financial independence amount worked out?', 'Your monthly expenses today are grown by inflation until the year you want to stop working. The planner then finds the fund that can pay that amount every month, rising with inflation, for as many years as you choose, while the rest of the money keeps earning the return you set for those years.'),
-        ('What is a step-up SIP?', 'A SIP that you raise by a fixed percentage every year, usually in line with your salary. Starting smaller and stepping up 10% a year can reach the same goal with a much lower first instalment.'),
-        ('What return should I assume?', 'Use a rate you can defend, not the best year you remember. Many planners use 10% to 12% a year for long-term equity funds and 6% to 7% for debt. Lower the rate for goals that are only a few years away, because that money should not be in shares.'),
+    howto = ['Tell the planner your age, and add each child with their birth year (or the expected year).',
+             'Tap the goals that matter to you: a home, your children\'s education and wedding, financial freedom and more.',
+             'For each goal, enter what it would cost today and when you need it. The planner shows the cost on that day and the monthly SIP.',
+             'Add the savings you already have, what you can invest each month, and the return you expect.',
+             'See your plan: the total cost, a fixed or step-up SIP, a year-by-year chart, the cost of waiting, and changes that make it fit your budget.']
+    method = f"""<h2>The formulas behind your plan</h2>
+<ul>
+<li><b>Cost on the day</b> = cost today × (1 + price rise)<sup>years left</sup>.</li>
+<li><b>Monthly SIP</b> = cost on the day ÷ what ₹1 a month grows to by then, with the yearly return turned into a monthly rate: (1 + yearly return)<sup>1/12</sup> − 1.</li>
+<li><b>Step-up SIP</b>: the same sum, with each year's instalment raised by the step-up percentage.</li>
+<li><b>Retirement fund</b> = every month's expenses from the day you stop working until the age you plan for, each grown by inflation and discounted at your post-retirement return. EPF, PPF, NPS and any pension are taken off.</li>
+<li><b>Savings you already have</b> keep growing at your expected return and pay for the earliest goals first; what is left carries forward to the next.</li>
+</ul>
+<p>Prices: India's consumer prices rose about {avg * 100:.1f}% a year on average between {y0} and {y1}, using World Bank data (see our <a href="{CALC_PATH}">rupee inflation calculator</a>). Education and health costs have usually risen faster.</p>"""
+    disclaimer = '<p class="mnote">General education, not investment advice. Returns are not guaranteed and the results are estimates based on the rates you enter. Your plan stays in your browser; nothing you type is sent to us.</p>'
+    goal_img = f'{SITE}/assets/og-planner.png'
+    def wizard(kick, h1, lead, preset=''):
+        return f"""<section class="wz-hero"><p class="wz-kick">{kick}</p>
+<h1>{h1}</h1>
+<p>{lead}</p>
+<button type="button" class="wz-btn big" data-start>Start planning →</button>
+<p class="wz-small">About 5 minutes · Free · No sign-up · Nothing you type leaves your browser</p></section>
+<div id="gw" class="wz"{f' data-preset="{preset}"' if preset else ''} aria-live="polite"><noscript><p>This planner needs JavaScript turned on.</p></noscript></div>
+<script>{GOAL_JS}</script>
+<p class="mby">Planner by <a href="{AUTHOR_PATH}" rel="author">{E(BYLINE)}</a>, accounting professional · Updated {upd}</p>"""
+    def tool_page(path, name, title, desc, body, faqs, crumb):
+        faq_c = ''.join(f'<h3>{E(q)}</h3><p>{E(a)}</p>' for q, a in faqs)
+        others = ''.join(f'<li><a href="{u}">{E(n)}</a></li>' for u, n in GOAL_PAGES if u != path)
+        full = (body + f'<h2>Questions people ask</h2>{faq_c}' + method
+                + f'<h2>Plan another goal</h2><ul>{others}</ul>' + disclaimer)
+        write(path.strip('/') + '/index.html', page(title, desc,
+              f'<main class="wrap narrow legal calcpage">{crumbs_html([("Home", "/"), ("Calculators", TOOLS_PATH), (crumb, path)])}{full}</main>', path, image=goal_img,
+              ld=[{'@context': 'https://schema.org', '@type': 'WebApplication', 'name': name, 'url': SITE + path, 'applicationCategory': 'FinanceApplication',
+                   'operatingSystem': 'Any', 'browserRequirements': 'Requires JavaScript', 'inLanguage': 'en-IN', 'isAccessibleForFree': True,
+                   'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR'}, 'author': PERSON, 'publisher': ORG, 'description': desc,
+                   'dateModified': TODAY, 'image': goal_img,
+                   'featureList': ['Goal costs adjusted for inflation', 'Fixed and step-up SIP', 'Retirement fund with EPF, PPF, NPS and pension',
+                                   'Year-by-year SIP chart', 'Cost of waiting and what-if checks', 'Budget fit with suggested changes', 'Branded PDF and WhatsApp sharing']},
+                  {'@context': 'https://schema.org', '@type': 'HowTo', 'name': f'How to use the {name.lower()}', 'totalTime': 'PT5M',
+                   'step': [{'@type': 'HowToStep', 'position': i + 1, 'text': t} for i, t in enumerate(howto)]},
+                  {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faqs]},
+                  crumbs([('Home', '/'), ('Calculators', TOOLS_PATH), (crumb, path)])]))
+    sip1cr20 = sip_needed(1e7, 20, .12)
+    # main planner
+    main_faqs = [
+        ('How much SIP do I need for ₹1 crore?', f'At a 12% yearly return, about {inr(sip_needed(1e7, 10, .12))} a month for 10 years, {inr(sip_needed(1e7, 15, .12))} for 15 years or {inr(sip1cr20)} for 20 years. At 10%, it is {inr(sip_needed(1e7, 10, .10))}, {inr(sip_needed(1e7, 15, .10))} and {inr(sip_needed(1e7, 20, .10))}.'),
+        ('How do I plan all my family\'s goals together?', 'List every goal at today\'s cost with the year you need it, grow each cost by its own inflation, use the savings you already have for the earliest goals first, and start a separate SIP for each remaining gap. This planner does all of that and adds the SIPs into one monthly number.'),
+        ('How much SIP do I need for my child\'s education?', f'Grow today\'s fees by education inflation to the year your child starts. A ₹1 crore commercial pilot course for a child born in 2024 who starts at 18 would cost about {lakh_cr(ex_fv)} in {2024 + 18} at 10% a year. At a 10% return that needs about {inr(ex_sip)} a month from {gy}, or {inr(ex_sip_up)} to begin with if you raise the SIP 10% every year.'),
+        ('How do I decide what my child\'s wedding will cost?', 'Imagine your child is getting married today. Think of a wedding you attended whose scale and budget you liked, and estimate what a wedding like that would cost this year. Enter that amount; the planner adds the price rise until the wedding year.'),
+        ('What is a step-up SIP?', 'A SIP that you raise by a fixed percentage every year, usually in line with your salary. Starting smaller and stepping up 10% a year reaches the same goal with a much lower first instalment.'),
+        ('What return should I assume?', 'Use a rate you can defend, not the best year you remember. Many planners use 10% to 12% a year for long-term equity funds and 6% to 7% for debt. Use a lower rate for goals only a few years away.'),
+        ('What happens if I start my SIP later?', 'Each year you wait, every goal costs more and there are fewer months to save, so the monthly SIP rises sharply. The planner shows your SIP if you start a year or three years from now.'),
         ('Is this financial advice?', 'No. This planner is for general education. Returns are never guaranteed, and real costs can rise faster or slower than you assume. Speak to a SEBI-registered investment adviser before you invest.'),
     ]
-    goal_faq_c = ''.join(f'<h3>{E(q)}</h3><p>{E(a)}</p>' for q, a in goal_faqs)
-    goal_body = f"""<section class="wz-hero"><p class="wz-kick">Goal SIP planner</p>
-<h1>Plan your future <mark>from here.</mark></h1>
-<p>Your home. Your children's dreams. The day you stop working because you want to, not because you have to. Every one of them already has a price tag. Find out what it is, and what to save from this month to pay it.</p>
-<button type="button" class="wz-btn big" data-start>Start planning →</button>
-<p class="wz-small">About 5 minutes · Free · Nothing you type leaves your browser</p></section>
-<div id="gw" class="wz" aria-live="polite"><noscript><p>This planner needs JavaScript turned on.</p></noscript></div>
-<script>{GOAL_JS}</script>
-<p class="mby">Planner by <a href="{AUTHOR_PATH}" rel="author">{E(BYLINE)}</a>, accounting professional</p>
-<h2>How the planner works</h2>
-<ol>
-<li><b>Cost on the day.</b> Each goal's cost today is grown by its own price rise until the year it is needed: cost today × (1 + price rise)<sup>years left</sup>.</li>
-<li><b>Your savings go first.</b> The money you have already invested keeps earning your expected return and is used for goals in date order. What is left after one goal carries forward to the next.</li>
-<li><b>A SIP for each gap.</b> Whatever your savings cannot cover is filled by a monthly SIP that runs from now until that goal's year. When a goal is reached, its SIP stops, so your total SIP falls over time.</li>
-<li><b>Two ways to pay.</b> A <b>fixed SIP</b> stays the same every month until the goal. A <b>step-up SIP</b> starts lower and rises by the percentage you choose every year, which suits a growing salary. Both reach the same amount.</li>
-<li><b>Fees over several years.</b> For a course paid over, say, four years, the fees are split evenly across those years and each year's share grows with inflation until it is due.</li>
-<li><b>Retirement.</b> Your monthly expenses today are grown by inflation until the age you stop working. The planner then works out the fund that pays those expenses, still rising with inflation, until the age you plan for. Your EPF, PPF and NPS, and any pension, are taken off what you still need.</li>
-<li><b>Yearly costs.</b> School fees and support for parents are paid every year, so each year's amount grows with inflation and gets its own place in your plan.</li>
-<li><b>Does it fit?</b> Tell the planner how much you can invest each month. If your plan needs more, it suggests changes, such as moving a goal two years later, and shows how much each one saves.</li>
-</ol>
-<h2>Example: a pilot course and a ₹1 crore price tag</h2>
-<p>A commercial pilot course costs about ₹1 crore today. For a child born in 2024 who starts training after Class 12, at 18, the money is needed in {2024 + 18}, {ex_n} years from now. If course fees rise 10% a year, the same course will cost about <b>{lakh_cr(ex_fv)}</b> by then.</p>
-<p>At a 10% yearly return, a monthly SIP of about <b>{inr(ex_sip)}</b> started in {gy} gets there. If you raise the SIP by 10% every year, you can start at about <b>{inr(ex_sip_up)}</b> a month instead.</p>
+    tool_page(GOAL_PATH, 'Goal SIP planner', 'Goal SIP planner: plan child education, marriage, home and retirement',
+              'Free goal SIP planner for Indian families: see what your home, your child\'s education and wedding, and retirement will cost on the day, and the monthly SIP to start today.',
+              wizard('Goal SIP planner', 'Plan your future <mark>from here.</mark>', 'Your home. Your children\'s dreams. The day you stop working because you want to, not because you have to. Every one of them already has a price tag. Find out what it is, and what to save from this month to pay it.')
+              + f"""<section class="qa"><h2>Quick answer: how much SIP do you need?</h2>
+<p class="qa-a">To build <b>₹1 crore in 20 years</b>, you need a SIP of about <b>{inr(sip1cr20)} a month</b> at a 12% yearly return. For several goals, grow each one by its own inflation to the year you need it, find the SIP for each, and add them up. The planner above does this for your whole family in about 5 minutes.</p>
+<h3>Monthly SIP needed for ₹1 crore</h3>{t_crore}
+<p class="wz-help">Calculated with monthly compounding. Figures for {gy}.</p></section>
+<h2>How to use the planner</h2><ol>{''.join(f'<li>{E(t)}</li>' for t in howto)}</ol>
 <h2>Price rise rates people often use</h2>
 <p>These are planning assumptions, not official figures. Change them in the planner to suit your own goals.</p>
-<div class="tablewrap"><table class="ctable"><thead><tr><th>Goal</th><th>Price rise a year</th></tr></thead><tbody>{goal_rate_rows}</tbody></table></div>
-<p>India's general consumer prices rose about {avg * 100:.1f}% a year on average between {y0} and {y1} (see our <a href="{CALC_PATH}">rupee inflation calculator</a>). Education and medical costs have usually risen faster than that.</p>
-<h2>Questions people ask</h2>{goal_faq_c}
-<p class="mnote">General education, not investment advice. Returns are not guaranteed and the results are estimates based on the rates you enter. Your plan stays in your browser; nothing you type is sent to us.</p>"""
-    goal_desc = 'Free goal SIP planner for Indian families: see what your child\'s education and marriage, a home, a car and retirement will cost in the year you need them, and the monthly SIP to start today.'
-    write(GOAL_PATH.strip('/') + '/index.html', page('Goal SIP planner: child education, marriage, home and retirement', goal_desc,
-          f'<main class="wrap narrow legal calcpage">{crumbs_html([("Home", "/"), ("Calculators", TOOLS_PATH), ("Goal SIP planner", GOAL_PATH)])}{goal_body}</main>', GOAL_PATH,
-          ld=[{'@context': 'https://schema.org', '@type': 'WebApplication', 'name': 'Goal SIP planner', 'url': SITE + GOAL_PATH, 'applicationCategory': 'FinanceApplication',
-               'operatingSystem': 'Any', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR'}, 'author': PERSON, 'publisher': ORG, 'description': goal_desc},
-              {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in goal_faqs]},
-              crumbs([('Home', '/'), ('Calculators', TOOLS_PATH), ('Goal SIP planner', GOAL_PATH)])]))
+<div class="tablewrap"><table class="ctable"><thead><tr><th>Goal</th><th>Price rise a year</th></tr></thead><tbody>{goal_rate_rows}</tbody></table></div>""",
+              main_faqs, 'Goal SIP planner')
+    # goal pages: each opens the planner with that goal already chosen, plus its own answer-first content
+    edu50 = 50e5 * 1.10 ** 18
+    tool_page(EDU_PATH, 'Child education planner', 'Child education planner: cost of your child\'s course and the SIP to save',
+              'Free child education planner for India: see what your child\'s dream course will cost when they start, and the monthly SIP to start today. With pilot, MBBS and MBA examples.',
+              wizard('Child education planner', 'Plan your child\'s dream course <mark>from here.</mark>', 'Pilot, doctor, engineer, an MBA abroad. The right course costs more every year you wait. See what it will cost on the day your child starts, and what to save from this month.', 'edu')
+              + f"""<section class="qa"><h2>Quick answer: what will your child's education cost?</h2>
+<p class="qa-a">A course that costs <b>₹50 lakh today</b> will cost about <b>{lakh_cr(edu50)}</b> in 18 years if fees rise 10% a year. To pay for it, start a SIP of about <b>{inr(sip_needed(edu50, 18, .10))} a month</b> now, at a 10% return.</p>
+<h3>Future cost of a course, and the monthly SIP to pay for it</h3>{t_edu}
+<p class="wz-help">Fees rising 10% a year; SIP at a 10% yearly return, started in {gy}.</p></section>
+<h2>Example: commercial pilot training</h2>
+<p>A commercial pilot licence costs about ₹1 crore today. For a child born in 2024 who starts training at 18, in {2024 + 18}, it will cost about <b>{lakh_cr(ex_fv)}</b> at 10% a year. That needs a SIP of about <b>{inr(ex_sip)}</b> a month from {gy}, or <b>{inr(ex_sip_up)}</b> to start with a 10% yearly step-up.</p>""",
+              [('How much SIP do I need for my child\'s higher education?', f'Find today\'s full cost of the course, grow it by about 10% a year until your child starts, and work out the SIP for that amount. For ₹50 lakh today and 18 years to go, that is about {lakh_cr(edu50)} and a SIP of {inr(sip_needed(edu50, 18, .10))} a month at a 10% return.'),
+               ('What inflation should I use for education?', 'Education costs in India have usually risen faster than everyday prices. Many planners use 8% to 10% a year; use the higher end for private and professional courses.'),
+               ('Should I include school fees?', 'Yes, if they will stretch your budget. The planner has a separate school-fees goal that adds each remaining school year, rising with inflation.'),
+               ('Is this financial advice?', 'No. This planner is for general education. Returns are not guaranteed. Speak to a SEBI-registered investment adviser before you invest.')],
+              'Child education planner')
+    tool_page(RET_PATH, 'Retirement and financial freedom planner', 'Retirement planner India: how much you need to retire early',
+              'Free retirement and financial freedom planner for India: find the fund you need to stop working at 45, 50 or 60, after EPF, PPF, NPS and pension, and the monthly SIP to get there.',
+              wizard('Retirement planner', 'Plan the day work becomes <mark>optional.</mark>', 'Financial freedom means your investments pay the monthly bills, so you work only because you want to. Put a number and a date on it, and see what to save from this month.', 'fi')
+              + f"""<section class="qa"><h2>Quick answer: how much do you need to retire?</h2>
+<p class="qa-a">If your household spends <b>₹1 lakh a month today</b> and you want to stop working in 18 years, you will spend about {inr(e50)} a month by then. To pay that for 30 years, rising with 6% inflation while your money earns 8%, you need about <b>{lakh_cr(r50)}</b>. That needs a SIP of about <b>{inr(sip_needed(r50, 18, .10))} a month</b> now, before counting EPF, PPF, NPS or a pension.</p>
+<h3>Retirement fund needed, and the monthly SIP to build it</h3>{t_ret}
+<p class="wz-help">6% inflation; money lasts 30 years and earns 8% after retirement; SIP at a 10% yearly return. Your EPF, PPF, NPS and pension lower these numbers: add them in the planner.</p></section>""",
+              [('How much money do I need to retire in India?', f'Grow your monthly expenses by inflation to the year you stop working, then find the fund that pays them for as long as you plan to live. For ₹1 lakh a month today and 18 years to go, that is about {lakh_cr(r50)} at 6% inflation, 8% post-retirement return and 30 years of retirement.'),
+               ('Can I retire at 50?', 'Yes, if your investments can pay your expenses from 50 for 35 years or more. Retiring early means more years to pay for and fewer to save, so the monthly SIP is higher. Try different ages in the planner to see the difference.'),
+               ('Do EPF, PPF and NPS count?', 'Yes. Enter your balances and monthly contributions in the planner. They grow until you stop working and reduce the fund you still need to build.'),
+               ('Is this financial advice?', 'No. This planner is for general education. Returns are not guaranteed. Speak to a SEBI-registered investment adviser before you invest.')],
+              'Retirement planner')
+    mar30 = 30e5 * 1.07 ** 22
+    tool_page(MAR_PATH, 'Child marriage planner', 'Child marriage planner: future wedding cost and the SIP to save',
+              'Free child marriage planner for India: see what the wedding you have in mind will cost in the year your child gets married, and the monthly SIP to start today.',
+              wizard('Child marriage planner', 'Plan your child\'s wedding day <mark>from here.</mark>', 'Imagine your child is getting married today. Think of a wedding you attended whose budget you liked. See what that wedding will cost on the day, and what to save from this month.', 'mar')
+              + f"""<section class="qa"><h2>Quick answer: what will your child's wedding cost?</h2>
+<p class="qa-a">A wedding that costs <b>₹30 lakh today</b> will cost about <b>{lakh_cr(mar30)}</b> in 22 years if prices rise 7% a year. To pay for it, start a SIP of about <b>{inr(sip_needed(mar30, 22, .10))} a month</b> now, at a 10% return.</p>
+<h3>Future wedding cost, and the monthly SIP to pay for it</h3>{t_mar}
+<p class="wz-help">Prices rising 7% a year; SIP at a 10% yearly return, started in {gy}.</p></section>""",
+              [('How do I estimate my child\'s wedding cost?', 'Think of a wedding you attended whose scale and budget you liked, and estimate what it would cost if it happened this year: venue, food, clothes, jewellery and gifts. The planner adds the price rise until the wedding year.'),
+               ('What inflation should I use for a wedding?', 'Many planners use 6% to 8% a year. Gold-heavy budgets can rise faster, because gold prices have often outpaced inflation.'),
+               ('Is this financial advice?', 'No. This planner is for general education. Returns are not guaranteed. Speak to a SEBI-registered investment adviser before you invest.')],
+              'Child marriage planner')
+    home1 = 1e7 * 1.07 ** 5
+    tool_page(HOME_PATH, 'Home down payment planner', 'Home down payment planner: SIP to buy your home',
+              'Free home down payment planner for India: see what the home you want will cost when you buy it, the down payment to save, the EMI on the rest, and the monthly SIP to start today.',
+              wizard('Home planner', 'Plan your home <mark>from here.</mark>', 'Not any house. Yours. Picture the kind of home and the area, check today\'s prices there, and see the down payment, the EMI and what to save from this month.', 'home')
+              + f"""<section class="qa"><h2>Quick answer: how much should you save for a down payment?</h2>
+<p class="qa-a">A home that costs <b>₹1 crore today</b> will cost about <b>{lakh_cr(home1)}</b> in 5 years if prices rise 7% a year. A 20% down payment is about <b>{lakh_cr(home1 * .2)}</b>, which needs a SIP of about <b>{inr(sip_needed(home1 * .2, 5, .10))} a month</b> now. The loan on the rest, at 8.5% for 20 years, would be about {inr(home1 * .8 * (0.085 / 12) / (1 - (1 + 0.085 / 12) ** -240))} a month.</p>
+<h3>20% down payment, and the monthly SIP to save it</h3>{t_home}
+<p class="wz-help">Home prices rising 7% a year; SIP at a 10% yearly return. For money needed within 5 years, a lower return of 6% to 7% from safer funds is more realistic: you can set it per goal in the planner.</p></section>""",
+              [('How much down payment do I need for a home loan?', 'Banks in India usually lend up to 75% to 90% of a home\'s value, so plan for a down payment of 10% to 25%, plus stamp duty, registration and interiors.'),
+               ('Should I save for a home with a SIP?', 'For a goal 5 or more years away, an equity SIP can work. Closer to the date, move the money to safer debt funds or deposits so a market fall does not delay your purchase.'),
+               ('Is this financial advice?', 'No. This planner is for general education. Returns are not guaranteed. Speak to a SEBI-registered investment adviser before you invest.')],
+              'Home planner')
+    # share image for the planner pages (WhatsApp, Instagram, search results)
+    try:
+        from PIL import Image as _I, ImageDraw as _D, ImageFont as _F
+        fdir = ROOT / 'assets' / 'fonts'
+        im = _I.new('RGB', (1200, 675), '#1E1640'); d = _D.Draw(im)
+        for yy in range(675):
+            for xx in range(0, 1200, 4):
+                t = max(0.0, 1 - (((1200 - xx) / 1200) ** 2 + (yy / 675) ** 2) ** .5 / 1.1)
+                d.line([(xx, yy), (xx + 3, yy)], fill=(int(30 + 61 * t), int(22 + 24 * t), int(64 + 191 * t)))
+        d.ellipse([980, 470, 1300, 790], fill='#4A3A1E')
+        big_f, mid_f, sm_f = _F.truetype(str(fdir / 'BH-Display.ttf'), 104), _F.truetype(str(fdir / 'BH-SansSemi.ttf'), 36), _F.truetype(str(fdir / 'BH-SansSemi.ttf'), 28)
+        d.text((80, 90), 'FREE GOAL SIP PLANNER', font=sm_f, fill='#FFD60A')
+        d.text((80, 150), 'Plan your future', font=big_f, fill='#FFFFFF')
+        bb = d.textbbox((80, 270), 'from here.', font=big_f); d.rectangle([bb[0] - 4, bb[1] + (bb[3] - bb[1]) * .55, bb[2] + 4, bb[3] + 6], fill='#C9A400')
+        d.text((80, 270), 'from here.', font=big_f, fill='#FFFFFF')
+        d.text((80, 430), 'Home · Education · Wedding · Retirement', font=mid_f, fill='#E3DEF7')
+        d.text((80, 480), 'What each will cost, and the SIP to start today.', font=mid_f, fill='#E3DEF7')
+        d.text((80, 585), 'borrowedhindsight.org', font=sm_f, fill='#FFD60A')
+        im.save(OUT / 'assets' / 'og-planner.png', optimize=True)
+    except Exception as ex:
+        print('planner image skipped:', ex)
 
     # ---------- tools index ----------
     tools_body = f"""<h1>Money calculators</h1>
 <p class="lead">Simple, free calculators that put the numbers in our stories into perspective.</p>
 <p class="mby">By <a href="{AUTHOR_PATH}" rel="author">{E(BYLINE)}</a>, accounting professional</p>
 <h2><a href="{CALC_PATH}">Rupee inflation calculator</a></h2><p>What is a rupee amount from any year between {y0} and {y1} worth in another year? Uses the World Bank consumer price index for India.</p>
-<h2><a href="{GOAL_PATH}">Goal SIP planner</a></h2><p>List your goals in today's prices, from your children's education and marriage to a home and retirement. See what each will cost on the day and the monthly SIP to start now.</p>
+<h2><a href="{GOAL_PATH}">Goal SIP planner</a></h2><p>Plan all your family's goals together, from your children's education and marriage to a home and retirement. See what each will cost on the day and the monthly SIP to start now.</p>
+<ul><li><a href="{EDU_PATH}">Child education planner</a></li><li><a href="{RET_PATH}">Retirement and financial freedom planner</a></li><li><a href="{MAR_PATH}">Child marriage planner</a></li><li><a href="{HOME_PATH}">Home down payment planner</a></li></ul>
 <h2><a href="{CAGR_PATH}">CAGR calculator</a></h2><p>Find the average yearly growth rate between a starting value and an ending value, with a growth table and examples.</p>"""
     write(TOOLS_PATH.strip('/') + '/index.html', page('Money calculators: goal SIP, inflation and CAGR | Borrowed Hindsight', 'Free money calculators from Borrowed Hindsight: a goal SIP planner for family goals, a rupee inflation calculator (1960 to 2025) and a CAGR growth-rate calculator.',
           f'<main class="wrap narrow legal calcpage">{crumbs_html([("Home", "/"), ("Calculators", TOOLS_PATH)])}{tools_body}</main>', TOOLS_PATH,
@@ -1155,7 +1305,7 @@ o.innerHTML='<b>CAGR: about '+(r*100).toFixed(1)+'% a year.</b><span>The value '
     # ---------- feeds and machine-readable files ----------
     newest = stories[0]['date'] if stories else TODAY
     urls = [('/', newest, '1.0'), ('/stories/', newest, '0.9'), ('/about/', None, '0.5'), ('/contact/', None, '0.4'), ('/editorial-standards/', None, '0.4'),
-            ('/privacy/', None, '0.2'), ('/terms/', None, '0.2'), (AUTHOR_PATH, None, '0.4'), (CALC_PATH, None, '0.8'), (CAGR_PATH, None, '0.8'), (GOAL_PATH, None, '0.8'), (TOOLS_PATH, None, '0.6')] + \
+            ('/privacy/', None, '0.2'), ('/terms/', None, '0.2'), (AUTHOR_PATH, None, '0.4'), (CALC_PATH, None, '0.8'), (CAGR_PATH, None, '0.8'), (GOAL_PATH, TODAY, '0.9'), (EDU_PATH, TODAY, '0.8'), (RET_PATH, TODAY, '0.8'), (MAR_PATH, TODAY, '0.8'), (HOME_PATH, TODAY, '0.8'), (TOOLS_PATH, None, '0.6')] + \
            [(f'/category/{c}/', by_cat[c][0]['date'], '0.7') for c in CATS if len(by_cat[c]) >= MIN_CAT_INDEX] + \
            [(f'/stories/{s["slug"]}/', s.get('updated', s['date']), '0.8') for s in stories]
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' + ''.join(
@@ -1180,7 +1330,12 @@ o.innerHTML='<b>CAGR: about '+(r*100).toFixed(1)+'% a year.</b><span>The value '
             '> True, sourced stories of people who started with almost nothing (founders, late starters, comebacks, record-breakers), each ending with one practical lesson ("the borrowed hindsight"). Every number is checked in at least two sources and every story lists its sources.', '',
             f'Owner and author: Manisha Aggarwal, accounting professional, New Delhi, India ({SITE}{AUTHOR_PATH}). Contact: {CONTACT_EMAIL}. Editorial standards: {SITE}/editorial-standards/', '',
              '## Tools', '', f'- [Rupee inflation calculator]({SITE}{CALC_PATH}): what any rupee amount from 1960 to 2025 is worth in another year, using the World Bank consumer price index for India.',
-             f'- [CAGR calculator]({SITE}{CAGR_PATH}): the average yearly growth rate between a starting and ending value, with examples from our stories.', '']
+             f'- [CAGR calculator]({SITE}{CAGR_PATH}): the average yearly growth rate between a starting and ending value, with examples from our stories.',
+             f'- [Goal SIP planner]({SITE}{GOAL_PATH}): a free step-by-step planner for Indian families. It grows each goal (home, children\'s education and wedding, school fees, parents\' care, retirement) by its own inflation to the year it is needed, uses existing savings for the earliest goals first, and gives the fixed or step-up monthly SIP for each gap. Retirement counts EPF, PPF, NPS and pension. Formulas: cost on the day = cost today x (1 + inflation)^years; SIP uses monthly compounding at (1 + yearly return)^(1/12) - 1.',
+             f'- [Child education planner]({SITE}{EDU_PATH}): future cost of a course and the SIP to pay for it.',
+             f'- [Retirement and financial freedom planner]({SITE}{RET_PATH}): the fund needed to stop working at a chosen age, after EPF, PPF, NPS and pension.',
+             f'- [Child marriage planner]({SITE}{MAR_PATH}): future wedding cost and the SIP to save for it.',
+             f'- [Home down payment planner]({SITE}{HOME_PATH}): the down payment, EMI and SIP for a home purchase.', '']
     for c, v in CATS.items():
         if by_cat[c]:
             llms += [f'## {v[0]}', '', v[1], '']
