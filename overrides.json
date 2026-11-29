@@ -1330,5 +1330,33 @@
       "close": "Use the calculators below to see what any old rupee amount is worth today.",
       "note": "Inflation uses India's consumer price index from the World Bank (series FP.CPI.TOTL, 1960 to 2025; 1960 stands in for 1959). Figures are rounded and taken from our full stories. General education, not financial advice."
     }
+  },
+  "rejected-before-success-true-stories-of-being-told-no": {
+    "answer_q": "Which famous people were rejected before they succeeded?",
+    "answer": "Decca rejected the Beatles in 1962, USC's film school rejected Steven Spielberg twice, a TELCO job advert excluded women like Sudha Murty in 1974, no Indian brewery would hire Kiran Mazumdar-Shaw, seven investors passed on Airbnb in 2008, and Twitter and Facebook turned down WhatsApp co-founder Brian Acton in 2009.",
+    "money": {
+      "h": "The money behind it",
+      "intro": "Three of these rejections can be measured in money: what was on offer at the time, and what it became.",
+      "table": [
+        [
+          "Airbnb: 10% offered for $150,000 (2008)",
+          "worth more than $80 billion on its first day as a public company (2020)"
+        ],
+        [
+          "WhatsApp: co-founder rejected by Facebook (2009)",
+          "Facebook agreed to pay up to $19 billion (2014)"
+        ],
+        [
+          "Biocon: started with ₹10,000 (1978)",
+          "about $1.11 billion market value at listing (2004)"
+        ]
+      ],
+      "borrow": [
+        "Investors and employers judge with the facts of the day. Their no tells you what they believed, not what is possible.",
+        "If one door closes, the next one does not have to be the same kind of door: a different label, a different college, your own company."
+      ],
+      "close": "Use the growth-rate calculator below to see how fast any amount has grown, including your own savings.",
+      "note": "Figures are taken from our full stories and their sources, and are not adjusted for inflation. General education, not financial advice."
+    }
   }
 }
