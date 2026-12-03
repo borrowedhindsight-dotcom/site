@@ -13,6 +13,7 @@ Images (need Pillow; fall back to the default image):
   assets/og/<slug>.jpg                    social-share card with the title
 """
 import json, html, shutil, pathlib, datetime as dt, re, io, math, urllib.parse
+import compliance
 
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / '_site'
@@ -421,12 +422,17 @@ SCRIPT = '''<script>
 </script>'''
 
 
+CX_LIVE = compliance.live()   # the menu link to the tax desk appears once its first page has passed the human check
+CX_MENU = '<a class="show-m" href="/due-dates/">Tax due dates</a><a class="show-m" href="/notices/">Tax notices</a>' if CX_LIVE else ''
+
+
 def nav_html():
     items = ''.join(f'<a href="/category/{c}/"><i class="dot" style="--c:{v[2]}"></i>{E(v[0])}<small>{COUNTS.get(c, 0)}</small></a>'
                     for c, v in CATS.items() if c in LIVE_CATS)
     return (f'<nav class="nav" aria-label="Main"><a class="hide-m" href="/stories/">Stories</a>'
-            f'<details><summary>Categories</summary><div class="menu"><a href="/stories/"><i class="dot" style="--c:#FFD60A"></i>All stories<small>{sum(COUNTS.values())}</small></a>{items}<a class="show-m" href="{TOOLS_PATH}">Calculators</a><a class="show-m" href="/about/">About</a></div></details>'
-            f'<a class="hide-m" href="{TOOLS_PATH}">Calculators</a><a class="hide-m" href="/about/">About</a>'
+            f'<details><summary>Categories</summary><div class="menu"><a href="/stories/"><i class="dot" style="--c:#FFD60A"></i>All stories<small>{sum(COUNTS.values())}</small></a>{items}{CX_MENU}<a class="show-m" href="{TOOLS_PATH}">Calculators</a><a class="show-m" href="/about/">About</a></div></details>'
+            + (f'<a class="hide-m" href="/due-dates/">Tax due dates</a>' if CX_LIVE else '')
+            + f'<a class="hide-m" href="{TOOLS_PATH}">Calculators</a><a class="hide-m" href="/about/">About</a>'
             f'<a class="search" href="/search/" aria-label="Search stories">{SEARCH_ICON}</a>'
             + (f'<a class="cta hide-m" href="#newsletter">Newsletter</a>' if NEWSLETTER else '') + '</nav>')
 
@@ -1308,6 +1314,9 @@ o.innerHTML='<b>CAGR: about '+(r*100).toFixed(1)+'% a year.</b><span>The value '
             ('/privacy/', None, '0.2'), ('/terms/', None, '0.2'), (AUTHOR_PATH, None, '0.4'), (CALC_PATH, None, '0.8'), (CAGR_PATH, None, '0.8'), (GOAL_PATH, TODAY, '0.9'), (EDU_PATH, TODAY, '0.8'), (RET_PATH, TODAY, '0.8'), (MAR_PATH, TODAY, '0.8'), (HOME_PATH, TODAY, '0.8'), (TOOLS_PATH, None, '0.6')] + \
            [(f'/category/{c}/', by_cat[c][0]['date'], '0.7') for c in CATS if len(by_cat[c]) >= MIN_CAT_INDEX] + \
            [(f'/stories/{s["slug"]}/', s.get('updated', s['date']), '0.8') for s in stories]
+    cx_urls, cx_feed = compliance.build({'page': page, 'write': write, 'crumbs': crumbs, 'crumbs_html': crumbs_html, 'ORG': ORG, 'PERSON': PERSON,
+                                         'SITE': SITE, 'TODAY': TODAY, 'AUTHOR_PATH': AUTHOR_PATH, 'BYLINE': BYLINE})
+    urls += cx_urls
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' + ''.join(
         f'<url><loc>{SITE}{u}</loc>{f"<lastmod>{m}</lastmod>" if m else ""}<priority>{pr}</priority>'
         + (f'<image:image><image:loc>{SITE}/assets/thumbs/{u.split("/")[2]}.jpg</image:loc></image:image>' if u.startswith('/stories/') and len(u) > 9 and u.split('/')[2] in THUMBS else '')
@@ -1324,6 +1333,9 @@ o.innerHTML='<b>CAGR: about '+(r*100).toFixed(1)+'% a year.</b><span>The value '
     items = ''.join(f'<item><title>{E(s["title"])}</title><link>{SITE}/stories/{s["slug"]}/</link><guid>{SITE}/stories/{s["slug"]}/</guid>'
                     f'<category>{E(CATS[cat_of(s)][0])}</category>'
                     f'<pubDate>{dt.datetime.fromisoformat(s["date"] + "T14:00:00+00:00").strftime("%a, %d %b %Y %H:%M:%S +0000")}</pubDate><description>{E(s["summary"])}</description></item>' for s in stories[:50])
+    items = ''.join(f'<item><title>{E(t)}</title><link>{SITE}{u}</link><guid>{SITE}{u}</guid><category>Tax notices</category>'
+                    f'<pubDate>{dt.datetime.fromisoformat(d + "T03:30:00+00:00").strftime("%a, %d %b %Y %H:%M:%S +0000")}</pubDate><description>{E(desc)}</description></item>'
+                    for t, u, d, desc in cx_feed) + items
     write('feed.xml', f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Borrowed Hindsight</title><link>{SITE}/</link>'
           f'<description>True stories of people who started from nothing, and the lesson to borrow.</description><language>en</language>{items}</channel></rss>')
     llms = [f'# Borrowed Hindsight', '',
