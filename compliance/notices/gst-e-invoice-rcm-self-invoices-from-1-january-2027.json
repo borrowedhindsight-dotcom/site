@@ -20,11 +20,36 @@
     "You can start early: the invoice portals accept these self-invoices from 15 December 2026, for documents dated 15 December or later."
   ],
   "affects": [
-    ["Salaried people", false, "No change for you."],
-    ["GST-registered business, turnover ₹5 crore or more", true, "Yes, if you pay GST under reverse charge on purchases from unregistered suppliers, or pay for services from abroad."],
-    ["GST-registered business, turnover under ₹5 crore", false, "No. You are not under e-invoicing, so nothing changes."],
-    ["Companies", true, "Yes, if turnover is ₹5 crore or more and you have either kind of reverse-charge self-invoice."],
-    ["Accountants and tax practitioners", true, "Yes. Check which clients raise these self-invoices and whether their billing software is ready."]
+    [
+      "Salaried people",
+      false,
+      "No change for you.",
+      "salaried"
+    ],
+    [
+      "GST-registered business, turnover ₹5 crore or more",
+      true,
+      "Yes, if you pay GST under reverse charge on purchases from unregistered suppliers, or pay for services from abroad.",
+      "business"
+    ],
+    [
+      "GST-registered business, turnover under ₹5 crore",
+      false,
+      "No. You are not under e-invoicing, so nothing changes.",
+      "business-small"
+    ],
+    [
+      "Companies",
+      true,
+      "Yes, if turnover is ₹5 crore or more and you have either kind of reverse-charge self-invoice.",
+      "company"
+    ],
+    [
+      "Accountants and tax practitioners",
+      true,
+      "Yes. Check which clients raise these self-invoices and whether their billing software is ready.",
+      "accountant"
+    ]
   ],
   "todo": [
     "List the reverse-charge self-invoices you raised in the last few months: purchases from unregistered suppliers, and payments for services from abroad.",
@@ -34,27 +59,69 @@
   ],
   "penalty": "The exact consequence for a self-invoice without an IRN is in the notification text and is still being checked. Under the existing e-invoice rule, an invoice that should carry an IRN but doesn't is not treated as a valid invoice (Rule 48(5) of the CGST Rules), and a general penalty can apply. For a self-invoice, the practical risk is to the input tax credit you claim on that reverse-charge tax.",
   "table": {
-    "head": ["", "Before 1 January 2027", "From 1 January 2027"],
+    "head": [
+      "",
+      "Before 1 January 2027",
+      "From 1 January 2027"
+    ],
     "rows": [
-      ["Self-invoice for a reverse-charge purchase from an unregistered supplier", "No IRN needed", "IRN needed (supply type RCMDOM)"],
-      ["Self-invoice for import of services", "No IRN needed", "IRN needed (supply type RCMIMP)"],
-      ["Who it applies to", "Not applicable", "Businesses already under e-invoicing: turnover ₹5 crore or more"]
+      [
+        "Self-invoice for a reverse-charge purchase from an unregistered supplier",
+        "No IRN needed",
+        "IRN needed (supply type RCMDOM)"
+      ],
+      [
+        "Self-invoice for import of services",
+        "No IRN needed",
+        "IRN needed (supply type RCMIMP)"
+      ],
+      [
+        "Who it applies to",
+        "Not applicable",
+        "Businesses already under e-invoicing: turnover ₹5 crore or more"
+      ]
     ]
   },
   "sources": [
-    ["Notification No. 04/2026-Central Tax, 26 October 2026 (extends e-invoicing to these self-invoices)", "", "2026-10-26"],
-    ["Notification No. 05/2026-Central Tax, 26 October 2026 (changes to the CGST Rules and e-invoice schema)", "", "2026-10-26"],
-    ["GSTN advisory: implementation of e-invoicing for RCMDOM and RCMIMP from 1 January 2027", "https://www.gst.gov.in/newsandupdates/read/688", "2026-11-17"],
-    ["GSTN advisory: introduction of e-invoicing for recipient-generated self-invoices under RCM", "https://www.gst.gov.in/newsandupdates/read/678", "2026-10-16"]
+    [
+      "Notification No. 04/2026-Central Tax, 26 October 2026 (extends e-invoicing to these self-invoices)",
+      "",
+      "2026-10-26"
+    ],
+    [
+      "Notification No. 05/2026-Central Tax, 26 October 2026 (changes to the CGST Rules and e-invoice schema)",
+      "",
+      "2026-10-26"
+    ],
+    [
+      "GSTN advisory: implementation of e-invoicing for RCMDOM and RCMIMP from 1 January 2027",
+      "https://www.gst.gov.in/newsandupdates/read/688",
+      "2026-11-17"
+    ],
+    [
+      "GSTN advisory: introduction of e-invoicing for recipient-generated self-invoices under RCM",
+      "https://www.gst.gov.in/newsandupdates/read/678",
+      "2026-10-16"
+    ]
   ],
   "faqs": [
-    ["My turnover is under ₹5 crore. Do I need to do anything?", "No. The GSTN advisory says this applies to taxpayers who are already under e-invoicing, which today means a yearly turnover of ₹5 crore or more."],
-    ["What is a self-invoice under reverse charge?", "When you buy certain goods or services from an unregistered supplier, or pay for services from abroad, you pay the GST yourself instead of the seller. You also raise the invoice yourself. That is the self-invoice that now needs an IRN."],
-    ["Can I start before 1 January 2027?", "Yes. From 15 December 2026 the invoice portals accept these self-invoices in their live systems, for documents dated 15 December or later. It is optional until 1 January 2027."]
+    [
+      "My turnover is under ₹5 crore. Do I need to do anything?",
+      "No. The GSTN advisory says this applies to taxpayers who are already under e-invoicing, which today means a yearly turnover of ₹5 crore or more."
+    ],
+    [
+      "What is a self-invoice under reverse charge?",
+      "When you buy certain goods or services from an unregistered supplier, or pay for services from abroad, you pay the GST yourself instead of the seller. You also raise the invoice yourself. That is the self-invoice that now needs an IRN."
+    ],
+    [
+      "Can I start before 1 January 2027?",
+      "Yes. From 15 December 2026 the invoice portals accept these self-invoices in their live systems, for documents dated 15 December or later. It is optional until 1 January 2027."
+    ]
   ],
   "review_flags": [
     "Add the CBIC PDF links for Notifications 04/2026-CT and 05/2026-CT (taxinformation.cbic.gov.in could not be opened from the drafting machine).",
     "Read the notification text: does it name the ₹5 crore threshold itself, or rely on the existing e-invoice notification?",
     "Confirm the penalty paragraph against the notification and Rule 48(5) before publishing."
-  ]
+  ],
+  "tldr": "If your business turnover is ₹5 crore or more, reverse-charge self-invoices need an e-invoice number (IRN) from 1 January 2027. Smaller businesses and salaried people: nothing changes."
 }

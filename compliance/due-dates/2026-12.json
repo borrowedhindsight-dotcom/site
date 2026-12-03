@@ -7,27 +7,205 @@
   "update_note": "",
   "intro": "Every tax and business filing due in December 2026, in date order. December is a heavy month: the third advance tax instalment, the GST annual return for FY 2025-26 and the last day for a belated income tax return all fall in it.",
   "items": [
-    {"date": "2026-12-07", "type": "tds", "title": "Pay TDS and TCS for November", "who": "Anyone who deducted tax at source (TDS) or collected tax at source (TCS) in November 2026: employers, businesses and others who deduct or collect.", "what": "Deposit the tax deducted or collected in November with the challan.", "late": "Interest for each month or part of a month of delay, plus a late fee when the quarterly return is filed late."},
-    {"date": "2026-12-10", "type": "gst", "title": "GSTR-7 and GSTR-8 for November", "who": "GSTR-7: those who deduct TDS under GST (government departments and notified persons, including dealers in metal scrap). GSTR-8: e-commerce operators who collect TCS.", "what": "File the November return of GST deducted or collected."},
-    {"date": "2026-12-11", "type": "gst", "title": "GSTR-1 for November (monthly filers)", "who": "GST-registered businesses filing monthly (not in the quarterly QRMP scheme).", "what": "Report the sales (outward supplies) made in November.", "late": "Late fee for each day of delay, up to a cap."},
-    {"date": "2026-12-13", "type": "gst", "title": "IFF, GSTR-5 and GSTR-6 for November", "who": "IFF: quarterly (QRMP) filers who want their buyers to get credit for November sales; it is optional. GSTR-5: non-resident taxable persons. GSTR-6: input service distributors.", "what": "Upload November B2B invoices in IFF, or file GSTR-5 / GSTR-6.", "note": "13 December is a Sunday. No automatic extension has been announced, so file by the date."},
-    {"date": "2026-12-15", "type": "income-tax", "title": "Advance tax: third instalment (75%)", "who": "Anyone whose tax for FY 2026-27, after TDS, is expected to be ₹10,000 or more. Salaried people whose TDS covers their tax need not pay. Resident senior citizens without business income are exempt.", "what": "By 15 December, at least 75% of your estimated tax for the year must be paid in total.", "late": "Interest at 1% a month on the shortfall."},
-    {"date": "2026-12-15", "type": "pf-esi", "title": "PF and ESI contributions for November", "who": "Employers registered with EPFO and ESIC.", "what": "Pay the employer and employee contributions for November wages and file the ECR.", "late": "Damages and interest on late payment; the employer may lose the deduction for the employees' share paid late."},
-    {"date": "2026-12-20", "type": "gst", "title": "GSTR-3B for November (monthly filers)", "who": "GST-registered businesses filing monthly.", "what": "File the summary return and pay the GST for November.", "late": "Interest at 18% a year on late tax, plus a late fee for each day.", "note": "20 December is a Sunday. No automatic extension has been announced, so file by the date."},
-    {"date": "2026-12-20", "type": "gst", "title": "GSTR-5A for November", "who": "Providers of online services (OIDAR) from outside India to people in India.", "what": "File the November return and pay the tax."},
-    {"date": "2026-12-25", "type": "gst", "title": "PMT-06: GST payment for November (QRMP filers)", "who": "Quarterly (QRMP) filers.", "what": "Pay the GST for November, the second month of the October–December quarter.", "note": "25 December is a holiday (Christmas). Pay a day early to be safe."},
-    {"date": "2026-12-30", "type": "tds", "title": "TDS challan-cum-statement for November property and rent payments", "who": "Individuals who deducted TDS in November on buying property, on rent above the limit, or on certain contract and professional payments, and who don't have a TAN.", "what": "Pay the TDS and file the challan-cum-statement for November.", "flag": "Confirm the new form number under the Income-tax Act, 2025 (it replaced Forms 26QB, 26QC, 26QD and 26QE)."},
-    {"date": "2026-12-31", "type": "gst", "title": "GSTR-9 and GSTR-9C annual return for FY 2025-26", "who": "GSTR-9: GST-registered businesses with turnover above ₹2 crore (optional below that). GSTR-9C (self-certified reconciliation): turnover above ₹5 crore.", "what": "File the annual return for April 2025 to March 2026. All GSTR-1 and GSTR-3B returns for the year must be filed first, or the GSTR-9 option stays hidden on the portal.", "late": "Late fee for each day of delay, capped as a share of turnover.", "source": ["GSTN advisory: annual returns for FY 2025-26 enabled on 8 October 2026", "https://www.gst.gov.in/newsandupdates/read/677"]},
-    {"date": "2026-12-31", "type": "income-tax", "title": "Last day for a belated income tax return (AY 2026-27)", "who": "Anyone who missed the original deadline for the income tax return for FY 2025-26.", "what": "File the belated return. After 31 December you can only file an updated return (ITR-U), which costs extra tax.", "late": "Late fee of up to ₹5,000 (₹1,000 if total income is up to ₹5 lakh), plus interest on any tax due."},
-    {"date": "2026-12-31", "type": "income-tax", "title": "Revised income tax return (AY 2026-27)", "who": "Anyone who filed a return for FY 2025-26 and found a mistake.", "what": "File a revised return.", "flag": "Sources disagree: 31 December 2026, or 31 March 2027 with a fee after 31 December (Finance Act 2026). Check against the e-filing portal before publishing."}
+    {
+      "date": "2026-12-07",
+      "type": "tds",
+      "title": "Pay TDS and TCS for November",
+      "who": "Anyone who deducted tax at source (TDS) or collected tax at source (TCS) in November 2026: employers, businesses and others who deduct or collect.",
+      "what": "Deposit the tax deducted or collected in November with the challan.",
+      "late": "Interest for each month or part of a month of delay, plus a late fee when the quarterly return is filed late.",
+      "form": "TDS / TCS",
+      "for": [
+        "employer",
+        "business",
+        "company"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "type": "gst",
+      "title": "GSTR-7 and GSTR-8 for November",
+      "who": "GSTR-7: those who deduct TDS under GST (government departments and notified persons, including dealers in metal scrap). GSTR-8: e-commerce operators who collect TCS.",
+      "what": "File the November return of GST deducted or collected.",
+      "form": "GSTR-7 · GSTR-8",
+      "for": [
+        "business"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "type": "gst",
+      "title": "GSTR-1 for November (monthly filers)",
+      "who": "GST-registered businesses filing monthly (not in the quarterly QRMP scheme).",
+      "what": "Report the sales (outward supplies) made in November.",
+      "late": "Late fee for each day of delay, up to a cap.",
+      "form": "GSTR-1",
+      "for": [
+        "business",
+        "company"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "type": "gst",
+      "title": "IFF, GSTR-5 and GSTR-6 for November",
+      "who": "IFF: quarterly (QRMP) filers who want their buyers to get credit for November sales; it is optional. GSTR-5: non-resident taxable persons. GSTR-6: input service distributors.",
+      "what": "Upload November B2B invoices in IFF, or file GSTR-5 / GSTR-6.",
+      "note": "13 December is a Sunday. No automatic extension has been announced, so file by the date.",
+      "form": "IFF · GSTR-5 · GSTR-6",
+      "for": [
+        "business"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "type": "income-tax",
+      "title": "Advance tax: third instalment (75%)",
+      "who": "Anyone whose tax for FY 2026-27, after TDS, is expected to be ₹10,000 or more. Salaried people whose TDS covers their tax need not pay. Resident senior citizens without business income are exempt.",
+      "what": "By 15 December, at least 75% of your estimated tax for the year must be paid in total.",
+      "late": "Interest at 1% a month on the shortfall.",
+      "form": "Advance tax",
+      "for": [
+        "salaried",
+        "business",
+        "company"
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "type": "pf-esi",
+      "title": "PF and ESI contributions for November",
+      "who": "Employers registered with EPFO and ESIC.",
+      "what": "Pay the employer and employee contributions for November wages and file the ECR.",
+      "late": "Damages and interest on late payment; the employer may lose the deduction for the employees' share paid late.",
+      "form": "PF · ESI",
+      "for": [
+        "employer"
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "type": "gst",
+      "title": "GSTR-3B for November (monthly filers)",
+      "who": "GST-registered businesses filing monthly.",
+      "what": "File the summary return and pay the GST for November.",
+      "late": "Interest at 18% a year on late tax, plus a late fee for each day.",
+      "note": "20 December is a Sunday. No automatic extension has been announced, so file by the date.",
+      "form": "GSTR-3B",
+      "for": [
+        "business",
+        "company"
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "type": "gst",
+      "title": "GSTR-5A for November",
+      "who": "Providers of online services (OIDAR) from outside India to people in India.",
+      "what": "File the November return and pay the tax.",
+      "form": "GSTR-5A",
+      "for": [
+        "business"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "type": "gst",
+      "title": "PMT-06: GST payment for November (QRMP filers)",
+      "who": "Quarterly (QRMP) filers.",
+      "what": "Pay the GST for November, the second month of the October–December quarter.",
+      "note": "25 December is a holiday (Christmas). Pay a day early to be safe.",
+      "form": "PMT-06",
+      "for": [
+        "business"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "type": "tds",
+      "title": "TDS challan-cum-statement for November property and rent payments",
+      "who": "Individuals who deducted TDS in November on buying property, on rent above the limit, or on certain contract and professional payments, and who don't have a TAN.",
+      "what": "Pay the TDS and file the challan-cum-statement for November.",
+      "flag": "Confirm the new form number under the Income-tax Act, 2025 (it replaced Forms 26QB, 26QC, 26QD and 26QE).",
+      "form": "TDS on property / rent",
+      "for": [
+        "salaried"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "type": "gst",
+      "title": "GSTR-9 and GSTR-9C annual return for FY 2025-26",
+      "who": "GSTR-9: GST-registered businesses with turnover above ₹2 crore (optional below that). GSTR-9C (self-certified reconciliation): turnover above ₹5 crore.",
+      "what": "File the annual return for April 2025 to March 2026. All GSTR-1 and GSTR-3B returns for the year must be filed first, or the GSTR-9 option stays hidden on the portal.",
+      "late": "Late fee for each day of delay, capped as a share of turnover.",
+      "source": [
+        "GSTN advisory: annual returns for FY 2025-26 enabled on 8 October 2026",
+        "https://www.gst.gov.in/newsandupdates/read/677"
+      ],
+      "form": "GSTR-9 · GSTR-9C",
+      "for": [
+        "business",
+        "company"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "type": "income-tax",
+      "title": "Last day for a belated income tax return (AY 2026-27)",
+      "who": "Anyone who missed the original deadline for the income tax return for FY 2025-26.",
+      "what": "File the belated return. After 31 December you can only file an updated return (ITR-U), which costs extra tax.",
+      "late": "Late fee of up to ₹5,000 (₹1,000 if total income is up to ₹5 lakh), plus interest on any tax due.",
+      "form": "Belated ITR",
+      "for": [
+        "salaried",
+        "business"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "type": "income-tax",
+      "title": "Revised income tax return (AY 2026-27)",
+      "who": "Anyone who filed a return for FY 2025-26 and found a mistake.",
+      "what": "File a revised return.",
+      "flag": "Sources disagree: 31 December 2026, or 31 March 2027 with a fee after 31 December (Finance Act 2026). Check against the e-filing portal before publishing.",
+      "form": "Revised ITR",
+      "for": [
+        "salaried",
+        "business"
+      ]
+    }
   ],
   "next": [
-    {"date": "2027-01-01", "type": "gst", "title": "E-invoice (IRN) needed for reverse-charge self-invoices", "who": "Businesses with turnover of ₹5 crore or more.", "notice": "gst-e-invoice-rcm-self-invoices-from-1-january-2027"}
+    {
+      "date": "2027-01-01",
+      "type": "gst",
+      "title": "E-invoice (IRN) needed for reverse-charge self-invoices",
+      "who": "Businesses with turnover of ₹5 crore or more.",
+      "notice": "gst-e-invoice-rcm-self-invoices-from-1-january-2027",
+      "form": "E-invoice",
+      "for": [
+        "business",
+        "company"
+      ]
+    }
   ],
   "sources": [
-    ["GST portal: news and advisories", "https://www.gst.gov.in/newsandupdates"],
-    ["Income Tax Department e-filing portal: latest news", "https://www.incometax.gov.in/iec/foportal/latest-news"],
-    ["EPFO", "https://www.epfindia.gov.in/"],
-    ["ESIC", "https://www.esic.gov.in/"]
+    [
+      "GST portal: news and advisories",
+      "https://www.gst.gov.in/newsandupdates"
+    ],
+    [
+      "Income Tax Department e-filing portal: latest news",
+      "https://www.incometax.gov.in/iec/foportal/latest-news"
+    ],
+    [
+      "EPFO",
+      "https://www.epfindia.gov.in/"
+    ],
+    [
+      "ESIC",
+      "https://www.esic.gov.in/"
+    ]
   ]
 }
