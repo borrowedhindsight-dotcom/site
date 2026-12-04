@@ -184,3 +184,4 @@ footer{margin-top:96px;border-top:1px solid var(--line);background:#0B0719;paddi
 .fine{color:var(--ink3);font-size:13px;margin-top:32px;border-top:1px solid var(--line);padding-top:18px}
 @media (max-width:760px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
 @media (max-width:560px){.filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.filters button{flex:none}.filters input{flex:0 0 220px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

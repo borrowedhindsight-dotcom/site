@@ -1,5 +1,147 @@
 [
  {
+  "id": "2026-12-03-bh03-chik",
+  "date": "2026-12-03",
+  "title": "Doosron ke khaali packet lo, hamara FREE… phir bhi ₹1,400 crore+. Kaise?",
+  "lang": "en",
+  "story": "Borrowed Hindsight #03: Chik shampoo",
+  "lesson": "Pehli baar muft aazmaane do, phir grahak khud lautega.",
+  "instagram": "https://www.instagram.com/reel/DgebX5nPS4p/",
+  "youtube": "https://youtube.com/shorts/l-DiwrKY3F4",
+  "facebook": "https://www.facebook.com/reel/2563702990789932/",
+  "thumb": "/assets/reels/2026-12-03-bh03-chik.jpg",
+  "sources": [
+   [
+    "Business Standard (Jun 2003), Chik-Mate: 50 paise sachets 1983; village survey Rs 2/month (CKR quote); sales Rs 5 lakh 1984 -> Rs 38 lakh; five used Chik sachets = one free",
+    "https://www.business-standard.com/article/management/chik-mate-103060301078_1.html"
+   ],
+   [
+    "Business Standard (Oct 2012): CKR best known for 50-paise shampoo sachets",
+    "https://www.business-standard.com/article/management/cavinkare-does-it-again-112101200675_1.html"
+   ],
+   [
+    "IndiaInfoNow: Rs 15,000 start (1983); five sachets of another brand exchanged for a free Chik, later only used Chik sachets",
+    "https://indiainfonow.com/c-k-ranganathan-the-inspiring/"
+   ],
+   [
+    "Scribd case study on CavinKare: one Chik free for every four empty sachets of any shampoo, later only Chik's own",
+    "https://www.scribd.com/document/379750242/Case-Study-on-CavinKare"
+   ],
+   [
+    "CapitalVia (2026): started with Rs 15,000 in 1983; group about Rs 1,900 crore",
+    "https://www.capitalvia.com/stories/ck-ranganathan-biography-life-story/"
+   ],
+   [
+    "Industrial Economist: CavinKare a Rs 1,450 crore business",
+    "https://industrialeconomist.com/?p=988"
+   ],
+   [
+    "ThePrint (book excerpt): Chik named after his father Chinni Krishnan",
+    "https://theprint.in/pageturner/excerpt/cavinkare-shampoo-sachet-that-was-the-true-pioneer-of-middle-india-market/1209049"
+   ]
+  ],
+  "source_note": "Sources differ on the exchange offer: 5 empty packets (IndiaInfoNow) or 4 (a case study); Business Standard (2003) records a 5-for-1 offer. The jump in sales is the founder's own account. Turnover estimates range from about ₹1,450 crore to ₹1,900 crore.",
+  "slug_old": null,
+  "cat": "series",
+  "live": true
+ },
+ {
+  "id": "2026-12-02-bh02-soundbox",
+  "date": "2026-12-02",
+  "title": "Payment app ke maalik ko hi rok liya: \"Paisa nahi aaya!\" Phir bana yeh bolne wala dabba.",
+  "lang": "en",
+  "story": "Borrowed Hindsight #02: Paytm Soundbox",
+  "lesson": "Grahak ka chhota darr mitaao, bada bharosa khud milega.",
+  "instagram": "https://www.instagram.com/reel/Dgb15tlBM2o/",
+  "youtube": "https://youtube.com/shorts/bRlbrGMm7i4",
+  "facebook": "https://www.facebook.com/reel/2108177623157984/",
+  "thumb": "/assets/reels/2026-12-02-bh02-soundbox.jpg",
+  "sources": [
+   [
+    "Paytm blog, How we came up with the Soundbox (Vijay Shekhar Sharma, milk store)",
+    "https://paytm.com/blog/investor-relations/how-we-came-up-with-the-groundbreaking-soundbox"
+   ],
+   [
+    "Zee News (VSS quote: shopkeeper's SMS inbox was full, no payment alert)",
+    "https://zeenews.india.com/india/how-digital-payments-pioneer-paytm-came-up-with-the-groundbreaking-soundbox-in-the-words-of-vijay-shekhar-sharma-2513118.html/amp"
+   ],
+   [
+    "Paytm blog (Soundbox protects merchants from fake app-based confirmations)",
+    "https://paytm.com/blog/awards/paytm-soundbox-wins-award-of-excellence-for-innovation-in-digital-transformation-at-14th-aegis-graham-bell-awards"
+   ],
+   [
+    "Outlook Business (28 Dec 2019): no MDR on UPI/RuPay from 1 Jan 2020",
+    "https://www.outlookbusiness.com/talking-money/no-mdr-charges-from-jan-1-on-upi-rupay-transactions-4103"
+   ],
+   [
+    "Inc42: no merchant charges on UPI/RuPay from 1 Jan 2020",
+    "https://inc42.com/?p=186188"
+   ],
+   [
+    "YourStory (Sep 2023): UPI QR payments generate no money (zero MDR); soundbox subscriptions",
+    "https://yourstory.com/2023/09/fintech-startups-soundbox-payments-paytm-pine-labs-phonepe-card"
+   ],
+   [
+    "Business Standard (Mar 2021): Soundbox 2.0 at Rs 125/month",
+    "https://business-standard.com/amp/article/technology/paytm-bets-big-on-iot-driven-devices-to-ease-acceptance-of-payments-121032100832_1.html"
+   ],
+   [
+    "Outlook Business (BofA): most retailers pay Rs 125-150/month",
+    "https://www.outlookbusiness.com/enterprise/bofa-research-paytm-soundbox-first-to-bring-audio-based-payments-confirmations-dominates-the-market-6795"
+   ],
+   [
+    "Paytm Q1 FY27 datapack: Soundbox at 1.57 crore storefronts",
+    "https://paytm.com/document/ir/financial-results/fy2026-27/Paytm_Q1_FY27_Agent_Datapack.md"
+   ],
+   [
+    "Paytm IR Q4 FY25: merchant loans distribution Rs 4,315 Cr in the quarter",
+    "https://paytm.com/blog/investor-relations/paytm-q4-fy2025-revenue-reached-rs1911cr-ebitda-before-esop-and-pat-improved-to-rs81cr-and-rs23cr-respectively"
+   ],
+   [
+    "Business Standard (May 2025): merchant loan distribution Rs 4,315 crore in Q4",
+    "https://www.business-standard.com/companies/quarterly-results/one-97-communication-paytm-q4-fy25-result-loss-profit-revenue-stock-option-125050601030_1.html"
+   ],
+   [
+    "YourStory (Nov 2025): each Soundbox is the gateway for cross-selling loans",
+    "https://yourstory.com/2025/11/paytms-q2-ai-soundbox-cautious-postpaid-revival-bnpl-lending"
+   ]
+  ],
+  "source_note": "Soundbox rent varies by plan (sources give ₹1 to ₹150 a month). UPI payments carry no fee for the shopkeeper; Paytm receives a government UPI incentive. Loans come from partner lenders and are distributed through Paytm. The fake-screenshot scene shows a common fraud, not a specific incident.",
+  "slug_old": null,
+  "cat": "series",
+  "live": true
+ },
+ {
+  "id": "2026-12-02-bi01-nirma",
+  "date": "2026-12-01",
+  "title": "Sabse sasta detergent ₹13/kg ka tha. Usne ₹3/kg mein becha… phir bhi India ka No. 1. Kaise?",
+  "lang": "en",
+  "story": "Borrowed Hindsight #01: Nirma",
+  "lesson": "Sasta bechna hai, to pehle kharcha sasta karo.",
+  "instagram": "https://www.instagram.com/reel/DgZwUbZloB_/",
+  "youtube": "https://youtube.com/shorts/thTRJ7UQ6gc",
+  "facebook": "https://www.facebook.com/reel/1880618036427235/",
+  "thumb": "/assets/reels/2026-12-02-bi01-nirma.jpg",
+  "sources": [
+   [
+    "Nirma Ltd, Genesis",
+    "https://nirma.co.in/genesis.htm"
+   ],
+   [
+    "YourStory (Aug 2016)",
+    "https://yourstory.com/2016/08/karsanbhai-patel-nirma"
+   ],
+   [
+    "Business Today (9 Oct 2023)",
+    "https://businesstoday.in/visualstories/corporates/from-selling-detergent-door-to-door-on-his-bicycle-to-competing-with-unilever-and-pg-meet-nirma-founder-karsanbhai-patel-and-know-the-tragic-story-behind-the-iconic-nirma-girl-61616-10-09-2023"
+   ]
+  ],
+  "source_note": "Business Today puts the starting price at ₹3.50/kg; Nirma's own company history says ₹3/kg, which we use.",
+  "slug_old": "karsanbhai-patel-nirma-detergent-3-rupees-story",
+  "cat": "series",
+  "live": true
+ },
+ {
   "id": "2026-11-20-prem-dosa",
   "date": "2026-11-20",
   "title": "₹200 stolen on day one in Mumbai. What would you do?",
@@ -11,7 +153,8 @@
   "sources": [],
   "source_text": "Wikipedia (Prem Ganapathy; Dosa Plaza); YourStory (Oct 2025); The Better India; Franchise India. Accounts differ on the year he arrived (1990 or 1992) and his age (17 or 19), and outlet counts vary by year (45 to 100+); we give no number.",
   "slug_old": null,
-  "cat": "choices"
+  "cat": "choices",
+  "live": false
  },
  {
   "id": "2026-11-19-sudha-hindi",
@@ -33,7 +176,8 @@
    ]
   ],
   "slug_old": "sudha-murty-postcard-jrd-tata-telco-1974",
-  "cat": "rejected-then-won"
+  "cat": "rejected-then-won",
+  "live": false
  },
  {
   "id": "2026-11-15-amitabh-hindi",
@@ -47,7 +191,8 @@
   "sources": [],
   "source_text": "Free Press Journal; WION; Koimoi; Business Today। (कर्ज़ की रकम अमिताभ बच्चन के अपने बयानों पर आधारित है, कंपनी के आँकड़े अलग बताए जाते हैं।)",
   "slug_old": null,
-  "cat": "choices"
+  "cat": "choices",
+  "live": false
  },
  {
   "id": "2026-11-15-disney-oswald",
@@ -61,7 +206,8 @@
   "sources": [],
   "source_text": "The Walt Disney Company; Cartoon Research; MousePlanet. (The train-ride detail comes from Walt's own retelling and family accounts; historians call it part legend.)",
   "slug_old": null,
-  "cat": "choices"
+  "cat": "choices",
+  "live": false
  },
  {
   "id": "2026-11-13-dabbawalas",
@@ -75,11 +221,74 @@
   "sources": [],
   "source_text": "Atlas Obscura; Wikipedia (Dabbawala); Governance Now; Khaleej Times; The Week; PTI via Udayavani; Outlook Traveller.",
   "slug_old": null,
-  "cat": "choices"
+  "cat": "choices",
+  "live": true
+ },
+ {
+  "id": "2026-11-11-marilyn-three-doors",
+  "date": "2026-11-12",
+  "title": "Three doors. One car. Stay or switch?",
+  "lang": "en",
+  "story": null,
+  "lesson": null,
+  "instagram": "https://www.instagram.com/reel/DfoVlp5DJxL/",
+  "thumb": "/assets/reels/2026-11-11-marilyn-three-doors.jpg",
+  "sources": [],
+  "source_text": "The New York Times (John Tierney, 21 July 1991); Chance / AMSTAT; Scientific American; Tom Rocks Maths.",
+  "slug_old": null,
+  "cat": "choices",
+  "live": true
+ },
+ {
+  "id": "2026-11-11-rajini-bus-driver",
+  "date": "2026-11-11",
+  "title": "His bus driver paid him to quit his job.",
+  "lang": "en",
+  "story": "A bus driver offered to pay him to quit. He went.",
+  "lesson": "One friend's belief can be all the capital you need.",
+  "instagram": "https://www.instagram.com/reel/DflwDsqApvY/",
+  "thumb": "/assets/reels/rajinikanth-bus-conductor-raj-bahadur-film-institute-1973.jpg",
+  "sources": [
+   [
+    "The Federal: Rajinikanth's friend Raj Bahadur",
+    "https://thefederal.com/films/rajinikanth-friend-raj-bahadur-tamil-cinema-thalaivar-bus-driver-bts-bengaluru-202910"
+   ],
+   [
+    "Deccan Herald: Here's why Holi is special for superstar Rajinikanth",
+    "https://www.deccanherald.com/india/heres-why-holi-is-special-for-superstar-rajinikanth-1092431.html"
+   ],
+   [
+    "Daily FT: Rajinikanth saga, from Bengaluru bus conductor to Tamil cinema superstar",
+    "https://www.ft.lk/columns/Rajinikanth-saga-From-Bengaluru-bus-conductor-to-Tamil-cinema-superstar/4-785848"
+   ],
+   [
+    "The Week: Rajinikanth thanks friend, filmmakers on Phalke win",
+    "https://www.theweek.in/news/entertainment/2021/04/01/rajinikanth-thanks-friend-filmmakers-dadasaheb-phalke-win.html"
+   ],
+   [
+    "The News Minute: Rajinikanth thanks bus driver Raj Bahadur, KB and others",
+    "https://www.thenewsminute.com/article/rajinikanth-thanks-bus-driver-raj-bahadur-kb-and-others-dadasaheb-phalke-win-146324"
+   ],
+   [
+    "Onmanorama: Rajinikanth receives Dadasaheb Phalke Award",
+    "https://www.onmanorama.com/entertainment/entertainment-news/2021/10/25/rajinikanth-receives-dadasaheb-phalke-award-recalls-his-days-of-struggle.html"
+   ],
+   [
+    "India TV: Biography provides a fresh insight into superstar Rajinikanth",
+    "https://www.indiatvnews.com/entertainment/bollywood/biography-provides-a-fresh-insight-into-superstar-rajinikanth-6270.html"
+   ],
+   [
+    "DNA: Meet actor Rajinikanth who entered films because of a bus conductor",
+    "https://www.dnaindia.com/bollywood/report-meet-actor-rajinikanth-who-worked-amitabh-bachchan-aishwarya-entered-films-because-of-bus-conductor-now-india-3086524"
+   ]
+  ],
+  "slug_old": "rajinikanth-bus-conductor-raj-bahadur-film-institute-1973",
+  "cat": "big-decisions",
+  "live": true
  },
  {
   "id": "2026-11-11-kapil-shower-v2",
-  "date": "2026-11-11",
+  "date": "2026-11-10",
   "title": "He was in the shower. India were 9 for 4.",
   "lang": "en",
   "story": "9 for 4, then 17 for 5: the innings nobody filmed",
@@ -129,67 +338,9 @@
    ]
   ],
   "slug_old": "kapil-dev-175-not-out-9-for-4-1983-world-cup",
-  "cat": "big-decisions"
- },
- {
-  "id": "2026-11-11-marilyn-three-doors",
-  "date": "2026-11-11",
-  "title": "Three doors. One car. Stay or switch?",
-  "lang": "en",
-  "story": null,
-  "lesson": null,
-  "instagram": "https://www.instagram.com/reel/DfoVlp5DJxL/",
-  "thumb": "/assets/reels/2026-11-11-marilyn-three-doors.jpg",
-  "sources": [],
-  "source_text": "The New York Times (John Tierney, 21 July 1991); Chance / AMSTAT; Scientific American; Tom Rocks Maths.",
-  "slug_old": null,
-  "cat": "choices"
- },
- {
-  "id": "2026-11-11-rajini-bus-driver",
-  "date": "2026-11-11",
-  "title": "His bus driver paid him to quit his job.",
-  "lang": "en",
-  "story": "A bus driver offered to pay him to quit. He went.",
-  "lesson": "One friend's belief can be all the capital you need.",
-  "instagram": "https://www.instagram.com/reel/DflwDsqApvY/",
-  "thumb": "/assets/reels/rajinikanth-bus-conductor-raj-bahadur-film-institute-1973.jpg",
-  "sources": [
-   [
-    "The Federal: Rajinikanth's friend Raj Bahadur",
-    "https://thefederal.com/films/rajinikanth-friend-raj-bahadur-tamil-cinema-thalaivar-bus-driver-bts-bengaluru-202910"
-   ],
-   [
-    "Deccan Herald: Here's why Holi is special for superstar Rajinikanth",
-    "https://www.deccanherald.com/india/heres-why-holi-is-special-for-superstar-rajinikanth-1092431.html"
-   ],
-   [
-    "Daily FT: Rajinikanth saga, from Bengaluru bus conductor to Tamil cinema superstar",
-    "https://www.ft.lk/columns/Rajinikanth-saga-From-Bengaluru-bus-conductor-to-Tamil-cinema-superstar/4-785848"
-   ],
-   [
-    "The Week: Rajinikanth thanks friend, filmmakers on Phalke win",
-    "https://www.theweek.in/news/entertainment/2021/04/01/rajinikanth-thanks-friend-filmmakers-dadasaheb-phalke-win.html"
-   ],
-   [
-    "The News Minute: Rajinikanth thanks bus driver Raj Bahadur, KB and others",
-    "https://www.thenewsminute.com/article/rajinikanth-thanks-bus-driver-raj-bahadur-kb-and-others-dadasaheb-phalke-win-146324"
-   ],
-   [
-    "Onmanorama: Rajinikanth receives Dadasaheb Phalke Award",
-    "https://www.onmanorama.com/entertainment/entertainment-news/2021/10/25/rajinikanth-receives-dadasaheb-phalke-award-recalls-his-days-of-struggle.html"
-   ],
-   [
-    "India TV: Biography provides a fresh insight into superstar Rajinikanth",
-    "https://www.indiatvnews.com/entertainment/bollywood/biography-provides-a-fresh-insight-into-superstar-rajinikanth-6270.html"
-   ],
-   [
-    "DNA: Meet actor Rajinikanth who entered films because of a bus conductor",
-    "https://www.dnaindia.com/bollywood/report-meet-actor-rajinikanth-who-worked-amitabh-bachchan-aishwarya-entered-films-because-of-bus-conductor-now-india-3086524"
-   ]
-  ],
-  "slug_old": "rajinikanth-bus-conductor-raj-bahadur-film-institute-1973",
-  "cat": "big-decisions"
+  "cat": "big-decisions",
+  "live": true,
+  "facebook": "https://www.facebook.com/reel/2214262552824275/"
  },
  {
   "id": "2026-11-10-kalam-ninth-place",
@@ -203,7 +354,52 @@
   "sources": [],
   "source_text": "Dr Kalam's own account in his books (Wings of Fire; My Journey), reported by Millennium Post; presidentofindia.gov.in; ISRO.",
   "slug_old": "apj-abdul-kalam-missed-air-force-pilot-by-one-place",
-  "cat": "choices"
+  "cat": "choices",
+  "live": false
+ },
+ {
+  "id": "2026-11-01-physicswallah-free-lessons",
+  "date": "2026-11-10",
+  "title": "He dropped out of engineering to teach physics for free",
+  "lang": "en",
+  "story": "Free physics lessons, a phone and a whiteboard: how PhysicsWallah became a unicorn",
+  "lesson": "Give your best work away for long enough and people start bringing others to you. The trust built while teaching for free is what the company later stood on.",
+  "instagram": "https://www.instagram.com/reel/DfMTmw5D4HI/",
+  "thumb": "/assets/reels/alakh-pandey-physicswallah-free-youtube-lessons-to-unicorn.jpg",
+  "sources": [
+   [
+    "YourStory (June 2022): How Alakh Pandey mined his passion for teaching to build edtech unicorn PhysicsWallah",
+    "https://yourstory.com/2022/06/the-turning-point-edtech-startup-physicswallah-unicorn"
+   ],
+   [
+    "Entrepreneur India: The Unicorn Youtuber: Alakh Pandey",
+    "https://india.entrepreneur.com/en-in/entrepreneurs/the-unicorn-youtuber-alakh-pandey/431140"
+   ],
+   [
+    "Inc42 (7 June 2022): PhysicsWallah becomes India's 101st unicorn, raises $100 Mn",
+    "https://inc42.com/buzz/physicswallah-indias-101st-unicorn-raises-100-mn"
+   ],
+   [
+    "TechCrunch (19 September 2024): India's Physics Wallah raises $210M at $2.8B valuation",
+    "https://techcrunch.com/2024/09/19/indias-physics-wallah-raises-210m-at-2-8b-valuation-even-as-edtech-funding-remains-scarce"
+   ],
+   [
+    "Business Today (20 September 2024): PhysicsWallah raises $210 mn amid challenging times for edtech sector",
+    "https://www.businesstoday.in/entrepreneurship/news/story/beacon-of-optimism-physicswallah-raises-210-mn-amid-challenging-times-for-edtech-sector-446742-2024-09-20"
+   ],
+   [
+    "Business Standard (17 November 2025): PhysicsWallah IPO to list on November 18",
+    "https://www.business-standard.com/markets/ipo/physicswallah-ipo-to-list-on-november-18-here-s-what-gmp-hints-for-d-st-debut-125111700612_1.html"
+   ],
+   [
+    "Business Today (18 November 2025): PhysicsWallah shares stage strong market debut with 33% listing premium",
+    "https://www.businesstoday.in/markets/stocks/story/physicswallah-shares-stage-strong-market-debut-with-33-listing-premium-502559-2025-11-18"
+   ]
+  ],
+  "slug_old": "alakh-pandey-physicswallah-free-youtube-lessons-to-unicorn",
+  "cat": "zero-to-empire",
+  "live": true,
+  "facebook": "https://www.facebook.com/reel/1116004621045468/"
  },
  {
   "id": "2026-11-08-verghese-kurien-anand",
@@ -229,7 +425,8 @@
    ]
   ],
   "slug_old": "verghese-kurien-anand-1949-stay-a-few-more-days-amul",
-  "cat": "zero-to-empire"
+  "cat": "zero-to-empire",
+  "live": true
  },
  {
   "id": "2026-11-07-sudha-postcard-p2",
@@ -251,7 +448,8 @@
    ]
   ],
   "slug_old": "sudha-murty-postcard-jrd-tata-telco-1974",
-  "cat": "rejected-then-won"
+  "cat": "rejected-then-won",
+  "live": false
  },
  {
   "id": "2026-11-06-sudha-postcard-v3",
@@ -273,7 +471,8 @@
    ]
   ],
   "slug_old": "sudha-murty-postcard-jrd-tata-telco-1974",
-  "cat": "rejected-then-won"
+  "cat": "rejected-then-won",
+  "live": true
  },
  {
   "id": "2026-11-05-jensen-huang-toilets",
@@ -311,7 +510,8 @@
    ]
   ],
   "slug_old": "jensen-huang-cleaned-toilets-dennys-dishwasher-nvidia-5-trillion",
-  "cat": "zero-to-empire"
+  "cat": "zero-to-empire",
+  "live": false
  },
  {
   "id": "2026-11-05-spielberg-usc-rejected",
@@ -353,7 +553,8 @@
    ]
   ],
   "slug_old": "steven-spielberg-rejected-by-usc-film-school-twice-degree-at-55",
-  "cat": "rejected-then-won"
+  "cat": "rejected-then-won",
+  "live": false
  },
  {
   "id": "2026-11-05-sudha-postcard-p1",
@@ -367,7 +568,8 @@
   "sources": [],
   "source_text": null,
   "slug_old": null,
-  "cat": "choices"
+  "cat": "choices",
+  "live": false
  },
  {
   "id": "2026-11-04-harbhajan-kaur-barfi",
@@ -405,7 +607,8 @@
    ]
   ],
   "slug_old": "harbhajan-kaur-besan-barfi-chandigarh-started-business-in-her-nineties",
-  "cat": "late-starter"
+  "cat": "late-starter",
+  "live": false
  },
  {
   "id": "2026-11-04-quick-heal-calculators",
@@ -447,7 +650,8 @@
    ]
   ],
   "slug_old": "kailash-katkar-quick-heal-calculator-repair-to-antivirus",
-  "cat": "zero-to-empire"
+  "cat": "zero-to-empire",
+  "live": false
  },
  {
   "id": "2026-11-03-manoj-sharma-12th-fail",
@@ -493,7 +697,8 @@
    ]
   ],
   "slug_old": "manoj-kumar-sharma-12th-fail-ips-upsc-fourth-attempt",
-  "cat": "rejected-then-won"
+  "cat": "rejected-then-won",
+  "live": false
  },
  {
   "id": "2026-11-03-pichai-living-room-floor",
@@ -535,7 +740,8 @@
    ]
   ],
   "slug_old": "sundar-pichai-slept-on-living-room-floor-chennai-childhood",
-  "cat": "small-start-big-result"
+  "cat": "small-start-big-result",
+  "live": false
  },
  {
   "id": "2026-11-02-gopichand-academy",
@@ -577,7 +783,8 @@
    ]
   ],
   "slug_old": "pullela-gopichand-mortgaged-house-badminton-academy",
-  "cat": "small-start-big-result"
+  "cat": "small-start-big-result",
+  "live": false
  },
  {
   "id": "2026-11-02-hima-das-cheap-spikes",
@@ -619,49 +826,8 @@
    ]
   ],
   "slug_old": "hima-das-rice-farmers-daughter-world-u20-400m-gold-tampere-2018",
-  "cat": "human-limits"
- },
- {
-  "id": "2026-11-01-physicswallah-free-lessons",
-  "date": "2026-11-01",
-  "title": "He dropped out of engineering to teach physics for free",
-  "lang": "en",
-  "story": "Free physics lessons, a phone and a whiteboard: how PhysicsWallah became a unicorn",
-  "lesson": "Give your best work away for long enough and people start bringing others to you. The trust built while teaching for free is what the company later stood on.",
-  "instagram": "https://www.instagram.com/reel/DfMTmw5D4HI/",
-  "thumb": "/assets/reels/alakh-pandey-physicswallah-free-youtube-lessons-to-unicorn.jpg",
-  "sources": [
-   [
-    "YourStory (June 2022): How Alakh Pandey mined his passion for teaching to build edtech unicorn PhysicsWallah",
-    "https://yourstory.com/2022/06/the-turning-point-edtech-startup-physicswallah-unicorn"
-   ],
-   [
-    "Entrepreneur India: The Unicorn Youtuber: Alakh Pandey",
-    "https://india.entrepreneur.com/en-in/entrepreneurs/the-unicorn-youtuber-alakh-pandey/431140"
-   ],
-   [
-    "Inc42 (7 June 2022): PhysicsWallah becomes India's 101st unicorn, raises $100 Mn",
-    "https://inc42.com/buzz/physicswallah-indias-101st-unicorn-raises-100-mn"
-   ],
-   [
-    "TechCrunch (19 September 2024): India's Physics Wallah raises $210M at $2.8B valuation",
-    "https://techcrunch.com/2024/09/19/indias-physics-wallah-raises-210m-at-2-8b-valuation-even-as-edtech-funding-remains-scarce"
-   ],
-   [
-    "Business Today (20 September 2024): PhysicsWallah raises $210 mn amid challenging times for edtech sector",
-    "https://www.businesstoday.in/entrepreneurship/news/story/beacon-of-optimism-physicswallah-raises-210-mn-amid-challenging-times-for-edtech-sector-446742-2024-09-20"
-   ],
-   [
-    "Business Standard (17 November 2025): PhysicsWallah IPO to list on November 18",
-    "https://www.business-standard.com/markets/ipo/physicswallah-ipo-to-list-on-november-18-here-s-what-gmp-hints-for-d-st-debut-125111700612_1.html"
-   ],
-   [
-    "Business Today (18 November 2025): PhysicsWallah shares stage strong market debut with 33% listing premium",
-    "https://www.businesstoday.in/markets/stocks/story/physicswallah-shares-stage-strong-market-debut-with-33-listing-premium-502559-2025-11-18"
-   ]
-  ],
-  "slug_old": "alakh-pandey-physicswallah-free-youtube-lessons-to-unicorn",
-  "cat": "zero-to-empire"
+  "cat": "human-limits",
+  "live": false
  },
  {
   "id": "2026-11-01-sunil-mittal-20000",
@@ -699,7 +865,8 @@
    ]
   ],
   "slug_old": "sunil-bharti-mittal-20000-rupees-ludhiana-to-airtel",
-  "cat": "zero-to-empire"
+  "cat": "zero-to-empire",
+  "live": false
  },
  {
   "id": "2026-10-31-bachendri-everest",
@@ -741,7 +908,8 @@
    ]
   ],
   "slug_old": "bachendri-pal-everest-1984-avalanche-first-indian-woman",
-  "cat": "human-limits"
+  "cat": "human-limits",
+  "live": false
  },
  {
   "id": "2026-10-31-dhoni-ticket-collector",
@@ -783,7 +951,8 @@
    ]
   ],
   "slug_old": "ms-dhoni-ticket-collector-kharagpur-to-world-cup-2011",
-  "cat": "small-start-big-result"
+  "cat": "small-start-big-result",
+  "live": false
  },
  {
   "id": "2026-10-30-fosbury-flop",
@@ -817,7 +986,9 @@
    ]
   ],
   "slug_old": "dick-fosbury-flop-laughed-at-olympic-gold-1968",
-  "cat": "rejected-then-won"
+  "cat": "rejected-then-won",
+  "live": true,
+  "youtube": "https://youtube.com/shorts/nVaT3IbWG00"
  },
  {
   "id": "2026-10-30-payeng-forest",
@@ -851,7 +1022,8 @@
    ]
   ],
   "slug_old": "jadav-payeng-forest-man-of-india-molai-forest-assam",
-  "cat": "small-start-big-result"
+  "cat": "small-start-big-result",
+  "live": false
  },
  {
   "id": "2026-10-29-sanders-65",
@@ -897,7 +1069,8 @@
    ]
   ],
   "slug_old": "colonel-sanders-started-over-at-65-kfc-story",
-  "cat": "late-starter"
+  "cat": "late-starter",
+  "live": false
  },
  {
   "id": "2026-10-28-slack-glitch",
@@ -939,7 +1112,8 @@
    ]
   ],
   "slug_old": "stewart-butterfield-glitch-game-slack-origin-story",
-  "cat": "big-decisions"
+  "cat": "big-decisions",
+  "live": false
  },
  {
   "id": "2026-10-27-kodak-digital",
@@ -981,7 +1155,8 @@
    ]
   ],
   "slug_old": "steve-sasson-kodak-first-digital-camera-shelved-story",
-  "cat": "big-decisions"
+  "cat": "big-decisions",
+  "live": false
  },
  {
   "id": "2026-10-26-decca-beatles",
@@ -1023,7 +1198,8 @@
    ]
   ],
   "slug_old": "decca-rejected-beatles-1962-audition",
-  "cat": "big-decisions"
+  "cat": "big-decisions",
+  "live": false
  },
  {
   "id": "2026-10-26-phil-knight-50",
@@ -1065,7 +1241,8 @@
    ]
   ],
   "slug_old": "phil-knight-50-dollars-shoes-car-trunk-nike-story",
-  "cat": "small-start-big-result"
+  "cat": "small-start-big-result",
+  "live": false
  },
  {
   "id": "2026-10-25-falguni-nayar-49",
@@ -1107,7 +1284,8 @@
    ]
   ],
   "slug_old": "falguni-nayar-nykaa-started-at-49-story",
-  "cat": "late-starter"
+  "cat": "late-starter",
+  "live": false
  },
  {
   "id": "2026-10-25-netflix-50m",
@@ -1149,7 +1327,8 @@
    ]
   ],
   "slug_old": "blockbuster-netflix-50-million-offer-2000",
-  "cat": "big-decisions"
+  "cat": "big-decisions",
+  "live": false
  },
  {
   "id": "2026-10-25-nirma-3-rupees",
@@ -1186,8 +1365,9 @@
     "https://business-standard.com/article/international/lafargeholcim-says-agrees-to-sell-lafarge-india-to-nirma-ltd-for-1-4-billion-116071100198_1.html"
    ]
   ],
-  "slug_old": "karsanbhai-patel-nirma-detergent-3-rupees-story",
-  "cat": "zero-to-empire"
+  "slug_old": null,
+  "cat": "zero-to-empire",
+  "live": false
  },
  {
   "id": "2026-10-25-stephen-king-carrie",
@@ -1217,7 +1397,8 @@
    ]
   ],
   "slug_old": "stephen-king-carrie-first-novel-in-the-trash-story",
-  "cat": "rejected-then-won"
+  "cat": "rejected-then-won",
+  "live": false
  },
  {
   "id": "2026-10-24-acton-whatsapp",
@@ -1259,7 +1440,8 @@
    ]
   ],
   "slug_old": "brian-acton-rejected-by-facebook-whatsapp-19-billion",
-  "cat": "rejected-then-won"
+  "cat": "rejected-then-won",
+  "live": false
  },
  {
   "id": "2026-10-24-ando-instant-noodles",
@@ -1297,7 +1479,8 @@
    ]
   ],
   "slug_old": "momofuku-ando-lost-everything-invented-instant-noodles",
-  "cat": "comeback"
+  "cat": "comeback",
+  "live": false
  },
  {
   "id": "2026-10-24-kipchoge-sub-two",
@@ -1339,7 +1522,8 @@
    ]
   ],
   "slug_old": "eliud-kipchoge-sub-two-hour-marathon-2017-to-2019",
-  "cat": "human-limits"
+  "cat": "human-limits",
+  "live": false
  },
  {
   "id": "2026-10-24-lijjat-80-rupees",
@@ -1377,7 +1561,8 @@
    ]
   ],
   "slug_old": "lijjat-papad-seven-women-80-rupees-story",
-  "cat": "small-start-big-result"
+  "cat": "small-start-big-result",
+  "live": false
  },
  {
   "id": "2026-10-24-spanx-5000",
@@ -1419,7 +1604,8 @@
    ]
   ],
   "slug_old": "sara-blakely-spanx-5000-savings-kept-day-job",
-  "cat": "small-start-big-result"
+  "cat": "small-start-big-result",
+  "live": false
  },
  {
   "id": "2026-10-23-dyson-5127",
@@ -1461,7 +1647,8 @@
    ]
   ],
   "slug_old": "james-dyson-5127-prototypes",
-  "cat": "rejected-then-won"
+  "cat": "rejected-then-won",
+  "live": false
  },
  {
   "id": "2026-10-23-raise-vanished",
@@ -1475,7 +1662,8 @@
   "sources": [],
   "source_text": null,
   "slug_old": null,
-  "cat": "choices"
+  "cat": "choices",
+  "live": false
  },
  {
   "id": "2026-10-22-million-or-penny",
@@ -1489,7 +1677,8 @@
   "sources": [],
   "source_text": null,
   "slug_old": null,
-  "cat": "choices"
+  "cat": "choices",
+  "live": false
  },
  {
   "id": "2026-10-21-10000-hours",
@@ -1531,6 +1720,7 @@
    ]
   ],
   "slug_old": "10000-hour-rule",
-  "cat": "human-limits"
+  "cat": "human-limits",
+  "live": false
  }
 ]

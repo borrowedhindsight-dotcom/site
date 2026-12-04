@@ -46,9 +46,9 @@ ICONS = {
 CHANNELS = [('instagram', 'Instagram', INSTAGRAM, '@borrowed.hindsight'), ('youtube', 'YouTube', YOUTUBE, 'Shorts'), ('facebook', 'Facebook', FACEBOOK, 'Reels')]
 
 
-CATS = {'zero-to-empire': 'Zero to empire', 'small-start-big-result': 'Small start, big result', 'rejected-then-won': 'Rejected, then won',
+CATS = {'series': 'Borrowed Hindsight #NN', 'zero-to-empire': 'Zero to empire', 'small-start-big-result': 'Small start, big result', 'rejected-then-won': 'Rejected, then won',
         'late-starter': 'Late starters', 'comeback': 'Comebacks', 'human-limits': 'Human limits', 'big-decisions': 'Big decisions',
-        'choices': 'What would you do?'}
+        'choices': 'Puzzles & choices'}
 BTN = {'instagram': 'ig', 'youtube': 'yt', 'facebook': 'fb'}
 
 
@@ -116,7 +116,8 @@ def poster(r, where='watch', chip=True):
     c = f'<span class="chip">{E(CATS.get(r.get("cat"), ""))}</span>' if chip and CATS.get(r.get('cat')) else ''
     return (f'<a class="poster" href="{E(r["instagram"])}" rel="noopener" data-ch="instagram" data-where="{where}" data-cat="{E(r.get("cat", ""))}">'
             f'<img src="{E(r["thumb"])}" alt="" loading="lazy" width="540" height="960"><span class="play" aria-hidden="true"></span>'
-            f'<span class="meta">{c}<h3{lang}>{E(r["title"])}</h3></span></a>')
+            + (f'<span class="meta">{c}<h3 class="sr"{lang}>{E(r["title"])}</h3></span></a>' if r.get('cat') == 'series'   # the cover already carries its text
+               else f'<span class="meta">{c}<h3{lang}>{E(r["title"])}</h3></span></a>'))
 
 
 def fmt(iso):
@@ -156,7 +157,7 @@ def build():
 <span class="note">every fact checked, every source listed ✓</span></div>
 <div class="wall" aria-hidden="true">{cols}</div></div></section>
 <section class="stats"><div class="wrap">
-<div class="stat"><b>{len(REELS)}</b><span>true stories so far</span></div>
+<div class="stat"><b>{len(REELS)}</b><span>Reels on our channels</span></div>
 <div class="stat"><b>45 sec</b><span>is all each one takes</span></div>
 <div class="stat"><b>{n_src}+</b><span>sources checked and listed</span></div>
 <div class="stat"><b>{'English + हिंदी' if n_hi else 'English'}</b><span>and Hinglish</span></div></div></section>
@@ -194,8 +195,11 @@ def build():
         items = ''.join(f'<li><a href="{E(u)}" rel="noopener">{E(t)}</a></li>' for t, u in r.get('sources') or [])
         if r.get('source_text'): items += f'<li{lang}>{E(r["source_text"])}</li>'
         lesson = f'<p class="lsn">{E(r["lesson"])}</p>' if r.get('lesson') else ''
+        if r.get('source_note'): items += f'<li><b>Note:</b> {E(r["source_note"])}</li>'
+        watch_links = ' · '.join(f'<a href="{E(r[k])}" rel="noopener" data-ch="{k}" data-where="sources">{n}</a>'
+                                 for k, n in (('instagram', 'Instagram'), ('youtube', 'YouTube'), ('facebook', 'Facebook')) if r.get(k))
         rows += (f'<section class="src" id="{E(r["id"])}"><a href="{E(r["instagram"])}" rel="noopener" data-ch="instagram" data-where="sources"><img src="{E(r["thumb"])}" alt="" loading="lazy" width="84" height="150"></a>'
-                 f'<div><h2{lang}>{E(r.get("story") or r["title"])}</h2><p class="when"><time datetime="{r["date"]}">{fmt(r["date"])}</time> · <a href="{E(r["instagram"])}" rel="noopener" data-ch="instagram" data-where="sources">Watch the Reel</a></p>'
+                 f'<div><h2{lang}>{E(r.get("story") or r["title"])}</h2><p class="when"><time datetime="{r["date"]}">{fmt(r["date"])}</time> · Watch on {watch_links}</p>'
                  f'{lesson}<ul>{items}</ul></div></section>')
     sources = ('<main class="read"><h1>Sources</h1><p class="lead">The sources behind each Reel, newest first. We check every number, date and quote in at least two independent sources, '
                f'and say so when good sources disagree. Spotted a mistake? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>{rows}</main>')
