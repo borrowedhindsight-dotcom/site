@@ -10,7 +10,8 @@
   "thumb": "/assets/reels/2026-11-20-prem-dosa.jpg",
   "sources": [],
   "source_text": "Wikipedia (Prem Ganapathy; Dosa Plaza); YourStory (Oct 2025); The Better India; Franchise India. Accounts differ on the year he arrived (1990 or 1992) and his age (17 or 19), and outlet counts vary by year (45 to 100+); we give no number.",
-  "slug_old": null
+  "slug_old": null,
+  "cat": "choices"
  },
  {
   "id": "2026-11-19-sudha-hindi",
@@ -31,7 +32,8 @@
     "https://thebetterindia.com/218769/sudha-murthy-postcard-jrd-tata-telco-glass-ceiling-womens-day-india"
    ]
   ],
-  "slug_old": "sudha-murty-postcard-jrd-tata-telco-1974"
+  "slug_old": "sudha-murty-postcard-jrd-tata-telco-1974",
+  "cat": "rejected-then-won"
  },
  {
   "id": "2026-11-15-amitabh-hindi",
@@ -44,7 +46,8 @@
   "thumb": "/assets/reels/2026-11-15-amitabh-hindi.jpg",
   "sources": [],
   "source_text": "Free Press Journal; WION; Koimoi; Business Today। (कर्ज़ की रकम अमिताभ बच्चन के अपने बयानों पर आधारित है, कंपनी के आँकड़े अलग बताए जाते हैं।)",
-  "slug_old": null
+  "slug_old": null,
+  "cat": "choices"
  },
  {
   "id": "2026-11-15-disney-oswald",
@@ -57,7 +60,8 @@
   "thumb": "/assets/reels/2026-11-15-disney-oswald.jpg",
   "sources": [],
   "source_text": "The Walt Disney Company; Cartoon Research; MousePlanet. (The train-ride detail comes from Walt's own retelling and family accounts; historians call it part legend.)",
-  "slug_old": null
+  "slug_old": null,
+  "cat": "choices"
  },
  {
   "id": "2026-11-13-dabbawalas",
@@ -70,7 +74,8 @@
   "thumb": "/assets/reels/2026-11-13-dabbawalas.jpg",
   "sources": [],
   "source_text": "Atlas Obscura; Wikipedia (Dabbawala); Governance Now; Khaleej Times; The Week; PTI via Udayavani; Outlook Traveller.",
-  "slug_old": null
+  "slug_old": null,
+  "cat": "choices"
  },
  {
   "id": "2026-11-11-kapil-shower-v2",
@@ -123,7 +128,8 @@
     "https://www.wisden.com/wisden-cricketers-almanack/1983-world-cup-final-india-v-west-indies-almanack-report"
    ]
   ],
-  "slug_old": "kapil-dev-175-not-out-9-for-4-1983-world-cup"
+  "slug_old": "kapil-dev-175-not-out-9-for-4-1983-world-cup",
+  "cat": "big-decisions"
  },
  {
   "id": "2026-11-11-marilyn-three-doors",
@@ -136,7 +142,8 @@
   "thumb": "/assets/reels/2026-11-11-marilyn-three-doors.jpg",
   "sources": [],
   "source_text": "The New York Times (John Tierney, 21 July 1991); Chance / AMSTAT; Scientific American; Tom Rocks Maths.",
-  "slug_old": null
+  "slug_old": null,
+  "cat": "choices"
  },
  {
   "id": "2026-11-11-rajini-bus-driver",
@@ -181,7 +188,8 @@
     "https://www.dnaindia.com/bollywood/report-meet-actor-rajinikanth-who-worked-amitabh-bachchan-aishwarya-entered-films-because-of-bus-conductor-now-india-3086524"
    ]
   ],
-  "slug_old": "rajinikanth-bus-conductor-raj-bahadur-film-institute-1973"
+  "slug_old": "rajinikanth-bus-conductor-raj-bahadur-film-institute-1973",
+  "cat": "big-decisions"
  },
  {
   "id": "2026-11-10-kalam-ninth-place",
@@ -194,7 +202,8 @@
   "thumb": "/assets/reels/apj-abdul-kalam-missed-air-force-pilot-by-one-place.jpg",
   "sources": [],
   "source_text": "Dr Kalam's own account in his books (Wings of Fire; My Journey), reported by Millennium Post; presidentofindia.gov.in; ISRO.",
-  "slug_old": "apj-abdul-kalam-missed-air-force-pilot-by-one-place"
+  "slug_old": "apj-abdul-kalam-missed-air-force-pilot-by-one-place",
+  "cat": "choices"
  },
  {
   "id": "2026-11-08-verghese-kurien-anand",
@@ -219,7 +228,8 @@
     "https://en.wikipedia.org/wiki/Verghese_Kurien"
    ]
   ],
-  "slug_old": "verghese-kurien-anand-1949-stay-a-few-more-days-amul"
+  "slug_old": "verghese-kurien-anand-1949-stay-a-few-more-days-amul",
+  "cat": "zero-to-empire"
  },
  {
   "id": "2026-11-07-sudha-postcard-p2",
@@ -240,7 +250,8 @@
     "https://thebetterindia.com/218769/sudha-murthy-postcard-jrd-tata-telco-glass-ceiling-womens-day-india"
    ]
   ],
-  "slug_old": "sudha-murty-postcard-jrd-tata-telco-1974"
+  "slug_old": "sudha-murty-postcard-jrd-tata-telco-1974",
+  "cat": "rejected-then-won"
  },
  {
   "id": "2026-11-06-sudha-postcard-v3",
@@ -261,7 +272,8 @@
     "https://thebetterindia.com/218769/sudha-murthy-postcard-jrd-tata-telco-glass-ceiling-womens-day-india"
    ]
   ],
-  "slug_old": "sudha-murty-postcard-jrd-tata-telco-1974"
+  "slug_old": "sudha-murty-postcard-jrd-tata-telco-1974",
+  "cat": "rejected-then-won"
  },
  {
   "id": "2026-11-05-jensen-huang-toilets",
@@ -298,7 +310,8 @@
     "https://en.wikipedia.org/wiki/Jensen_Huang"
    ]
   ],
-  "slug_old": "jensen-huang-cleaned-toilets-dennys-dishwasher-nvidia-5-trillion"
+  "slug_old": "jensen-huang-cleaned-toilets-dennys-dishwasher-nvidia-5-trillion",
+  "cat": "zero-to-empire"
  },
  {
   "id": "2026-11-05-spielberg-usc-rejected",
@@ -339,7 +352,8 @@
     "https://www.today.com/today/amp/rcna72002"
    ]
   ],
-  "slug_old": "steven-spielberg-rejected-by-usc-film-school-twice-degree-at-55"
+  "slug_old": "steven-spielberg-rejected-by-usc-film-school-twice-degree-at-55",
+  "cat": "rejected-then-won"
  },
  {
   "id": "2026-11-05-sudha-postcard-p1",
@@ -352,7 +366,8 @@
   "thumb": "/assets/reels/2026-11-05-sudha-postcard-p1.jpg",
   "sources": [],
   "source_text": null,
-  "slug_old": null
+  "slug_old": null,
+  "cat": "choices"
  },
  {
   "id": "2026-11-04-harbhajan-kaur-barfi",
@@ -389,7 +404,8 @@
     "https://www.newsbharati.com/Encyc/2020/1/21/harbhajan-besan-barfi-chandigarh.html"
    ]
   ],
-  "slug_old": "harbhajan-kaur-besan-barfi-chandigarh-started-business-in-her-nineties"
+  "slug_old": "harbhajan-kaur-besan-barfi-chandigarh-started-business-in-her-nineties",
+  "cat": "late-starter"
  },
  {
   "id": "2026-11-04-quick-heal-calculators",
@@ -430,7 +446,8 @@
     "https://www.business-standard.com/amp/article/markets/quick-heal-lists-5-below-issue-price-at-rs-305-116021800210_1.html"
    ]
   ],
-  "slug_old": "kailash-katkar-quick-heal-calculator-repair-to-antivirus"
+  "slug_old": "kailash-katkar-quick-heal-calculator-repair-to-antivirus",
+  "cat": "zero-to-empire"
  },
  {
   "id": "2026-11-03-manoj-sharma-12th-fail",
@@ -475,7 +492,8 @@
     "https://www.dnaindia.com/education/report-meet-ips-manoj-sharma-once-a-tempo-driver-who-used-to-sleep-with-beggars-failed-class-12-cracked-upsc-air-121-3045946"
    ]
   ],
-  "slug_old": "manoj-kumar-sharma-12th-fail-ips-upsc-fourth-attempt"
+  "slug_old": "manoj-kumar-sharma-12th-fail-ips-upsc-fourth-attempt",
+  "cat": "rejected-then-won"
  },
  {
   "id": "2026-11-03-pichai-living-room-floor",
@@ -516,7 +534,8 @@
     "https://www.britannica.com:443/money/Sundar-Pichai"
    ]
   ],
-  "slug_old": "sundar-pichai-slept-on-living-room-floor-chennai-childhood"
+  "slug_old": "sundar-pichai-slept-on-living-room-floor-chennai-childhood",
+  "cat": "small-start-big-result"
  },
  {
   "id": "2026-11-02-gopichand-academy",
@@ -557,7 +576,8 @@
     "https://tribuneindia.com/2001/20010312/sports.htm"
    ]
   ],
-  "slug_old": "pullela-gopichand-mortgaged-house-badminton-academy"
+  "slug_old": "pullela-gopichand-mortgaged-house-badminton-academy",
+  "cat": "small-start-big-result"
  },
  {
   "id": "2026-11-02-hima-das-cheap-spikes",
@@ -598,7 +618,8 @@
     "https://www.theweek.in/news/sports/2018/09/07/asiad-champion-hima-das-returns-home-to-rousing-reception.amp.html"
    ]
   ],
-  "slug_old": "hima-das-rice-farmers-daughter-world-u20-400m-gold-tampere-2018"
+  "slug_old": "hima-das-rice-farmers-daughter-world-u20-400m-gold-tampere-2018",
+  "cat": "human-limits"
  },
  {
   "id": "2026-11-01-physicswallah-free-lessons",
@@ -639,7 +660,8 @@
     "https://www.businesstoday.in/markets/stocks/story/physicswallah-shares-stage-strong-market-debut-with-33-listing-premium-502559-2025-11-18"
    ]
   ],
-  "slug_old": "alakh-pandey-physicswallah-free-youtube-lessons-to-unicorn"
+  "slug_old": "alakh-pandey-physicswallah-free-youtube-lessons-to-unicorn",
+  "cat": "zero-to-empire"
  },
  {
   "id": "2026-11-01-sunil-mittal-20000",
@@ -676,7 +698,8 @@
     "https://www.icmrindia.org/free%20resources/casestudies/Airtel.htm"
    ]
   ],
-  "slug_old": "sunil-bharti-mittal-20000-rupees-ludhiana-to-airtel"
+  "slug_old": "sunil-bharti-mittal-20000-rupees-ludhiana-to-airtel",
+  "cat": "zero-to-empire"
  },
  {
   "id": "2026-10-31-bachendri-everest",
@@ -717,7 +740,8 @@
     "https://assamtribune.com/bachendri-conferred-with-padma-bhushan"
    ]
   ],
-  "slug_old": "bachendri-pal-everest-1984-avalanche-first-indian-woman"
+  "slug_old": "bachendri-pal-everest-1984-avalanche-first-indian-woman",
+  "cat": "human-limits"
  },
  {
   "id": "2026-10-31-dhoni-ticket-collector",
@@ -758,7 +782,8 @@
     "https://www.indiatvnews.com/sports/cricket-15-years-of-ms-dhoni-debut-bangladesh-indian-captain-wt20-world-cup-573349"
    ]
   ],
-  "slug_old": "ms-dhoni-ticket-collector-kharagpur-to-world-cup-2011"
+  "slug_old": "ms-dhoni-ticket-collector-kharagpur-to-world-cup-2011",
+  "cat": "small-start-big-result"
  },
  {
   "id": "2026-10-30-fosbury-flop",
@@ -791,7 +816,8 @@
     "https://inkl.com/news/dick-fosbury-obituary"
    ]
   ],
-  "slug_old": "dick-fosbury-flop-laughed-at-olympic-gold-1968"
+  "slug_old": "dick-fosbury-flop-laughed-at-olympic-gold-1968",
+  "cat": "rejected-then-won"
  },
  {
   "id": "2026-10-30-payeng-forest",
@@ -824,7 +850,8 @@
     "https://www.inkl.com/news/the-man-who-built-a-forest"
    ]
   ],
-  "slug_old": "jadav-payeng-forest-man-of-india-molai-forest-assam"
+  "slug_old": "jadav-payeng-forest-man-of-india-molai-forest-assam",
+  "cat": "small-start-big-result"
  },
  {
   "id": "2026-10-29-sanders-65",
@@ -869,7 +896,8 @@
     "https://www.foodrepublic.com/1815308/where-first-kfc-fast-food-location/"
    ]
   ],
-  "slug_old": "colonel-sanders-started-over-at-65-kfc-story"
+  "slug_old": "colonel-sanders-started-over-at-65-kfc-story",
+  "cat": "late-starter"
  },
  {
   "id": "2026-10-28-slack-glitch",
@@ -910,7 +938,8 @@
     "https://www.encyclopedia.com/journals/culture-magazines/butterfield-stewart-and-fake-caterina"
    ]
   ],
-  "slug_old": "stewart-butterfield-glitch-game-slack-origin-story"
+  "slug_old": "stewart-butterfield-glitch-game-slack-origin-story",
+  "cat": "big-decisions"
  },
  {
   "id": "2026-10-27-kodak-digital",
@@ -951,7 +980,8 @@
     "https://www.industryweek.com/the-economy/article/21959129/kodak-to-sell-key-patents-for-525-million"
    ]
   ],
-  "slug_old": "steve-sasson-kodak-first-digital-camera-shelved-story"
+  "slug_old": "steve-sasson-kodak-first-digital-camera-shelved-story",
+  "cat": "big-decisions"
  },
  {
   "id": "2026-10-26-decca-beatles",
@@ -992,7 +1022,8 @@
     "https://americansongwriter.com/how-george-harrison-was-responsible-for-the-rolling-stones-first-record-deal/"
    ]
   ],
-  "slug_old": "decca-rejected-beatles-1962-audition"
+  "slug_old": "decca-rejected-beatles-1962-audition",
+  "cat": "big-decisions"
  },
  {
   "id": "2026-10-26-phil-knight-50",
@@ -1033,7 +1064,8 @@
     "https://oregonsportshall.org/timeline/philip-h-knight-special-contribution-to-sports"
    ]
   ],
-  "slug_old": "phil-knight-50-dollars-shoes-car-trunk-nike-story"
+  "slug_old": "phil-knight-50-dollars-shoes-car-trunk-nike-story",
+  "cat": "small-start-big-result"
  },
  {
   "id": "2026-10-25-falguni-nayar-49",
@@ -1074,7 +1106,8 @@
     "https://wimwian.iima.ac.in/falguni-nayar-pgp-1985/"
    ]
   ],
-  "slug_old": "falguni-nayar-nykaa-started-at-49-story"
+  "slug_old": "falguni-nayar-nykaa-started-at-49-story",
+  "cat": "late-starter"
  },
  {
   "id": "2026-10-25-netflix-50m",
@@ -1115,7 +1148,8 @@
     "https://www.sec.gov/Archives/edgar/data/1065280/000119312525084431/d914423dars.pdf"
    ]
   ],
-  "slug_old": "blockbuster-netflix-50-million-offer-2000"
+  "slug_old": "blockbuster-netflix-50-million-offer-2000",
+  "cat": "big-decisions"
  },
  {
   "id": "2026-10-25-nirma-3-rupees",
@@ -1152,7 +1186,8 @@
     "https://business-standard.com/article/international/lafargeholcim-says-agrees-to-sell-lafarge-india-to-nirma-ltd-for-1-4-billion-116071100198_1.html"
    ]
   ],
-  "slug_old": "karsanbhai-patel-nirma-detergent-3-rupees-story"
+  "slug_old": "karsanbhai-patel-nirma-detergent-3-rupees-story",
+  "cat": "zero-to-empire"
  },
  {
   "id": "2026-10-25-stephen-king-carrie",
@@ -1181,7 +1216,8 @@
     "https://www.mentalfloss.com/literature/authors/how-stephen-kings-wife-saved-carrie-and-launched-his-career"
    ]
   ],
-  "slug_old": "stephen-king-carrie-first-novel-in-the-trash-story"
+  "slug_old": "stephen-king-carrie-first-novel-in-the-trash-story",
+  "cat": "rejected-then-won"
  },
  {
   "id": "2026-10-24-acton-whatsapp",
@@ -1222,7 +1258,8 @@
     "https://www.businesstoday.in/technology/news/story/whatsapp-crosses-two-billion-users-worldwide-249948-2020-02-12"
    ]
   ],
-  "slug_old": "brian-acton-rejected-by-facebook-whatsapp-19-billion"
+  "slug_old": "brian-acton-rejected-by-facebook-whatsapp-19-billion",
+  "cat": "rejected-then-won"
  },
  {
   "id": "2026-10-24-ando-instant-noodles",
@@ -1259,7 +1296,8 @@
     "https://www.thestandard.com.hk/news/article/340748/Global-instant-noodle-demand-tops-124-billion-servings-China-and-Hong-Kong-lead"
    ]
   ],
-  "slug_old": "momofuku-ando-lost-everything-invented-instant-noodles"
+  "slug_old": "momofuku-ando-lost-everything-invented-instant-noodles",
+  "cat": "comeback"
  },
  {
   "id": "2026-10-24-kipchoge-sub-two",
@@ -1300,7 +1338,8 @@
     "https://olympics.com/en/news/eliud-kipchoge-new-mens-world-record-2022-berlin-marathon"
    ]
   ],
-  "slug_old": "eliud-kipchoge-sub-two-hour-marathon-2017-to-2019"
+  "slug_old": "eliud-kipchoge-sub-two-hour-marathon-2017-to-2019",
+  "cat": "human-limits"
  },
  {
   "id": "2026-10-24-lijjat-80-rupees",
@@ -1337,7 +1376,8 @@
     "https://www.impactonnet.com/impact-stories/roots-to-legacy-six-decades-of-lijjat-profit-and-female-ownership-16370.html"
    ]
   ],
-  "slug_old": "lijjat-papad-seven-women-80-rupees-story"
+  "slug_old": "lijjat-papad-seven-women-80-rupees-story",
+  "cat": "small-start-big-result"
  },
  {
   "id": "2026-10-24-spanx-5000",
@@ -1378,7 +1418,8 @@
     "https://www.nbcnews.com/news/us-news/spanx-founder-sara-blakely-gifts-employees-plane-tickets-10-000-n1282400"
    ]
   ],
-  "slug_old": "sara-blakely-spanx-5000-savings-kept-day-job"
+  "slug_old": "sara-blakely-spanx-5000-savings-kept-day-job",
+  "cat": "small-start-big-result"
  },
  {
   "id": "2026-10-23-dyson-5127",
@@ -1419,7 +1460,8 @@
     "https://management.co.nz/archive/doing-dyson"
    ]
   ],
-  "slug_old": "james-dyson-5127-prototypes"
+  "slug_old": "james-dyson-5127-prototypes",
+  "cat": "rejected-then-won"
  },
  {
   "id": "2026-10-23-raise-vanished",
@@ -1432,7 +1474,8 @@
   "thumb": "/assets/reels/2026-10-23-raise-vanished.jpg",
   "sources": [],
   "source_text": null,
-  "slug_old": null
+  "slug_old": null,
+  "cat": "choices"
  },
  {
   "id": "2026-10-22-million-or-penny",
@@ -1445,7 +1488,8 @@
   "thumb": "/assets/reels/2026-10-22-million-or-penny.jpg",
   "sources": [],
   "source_text": null,
-  "slug_old": null
+  "slug_old": null,
+  "cat": "choices"
  },
  {
   "id": "2026-10-21-10000-hours",
@@ -1486,6 +1530,7 @@
     "https://www.businessinsider.in/a-top-psychologist-says-theres-only-one-way-to-become-the-best-in-your-field-but-not-everyone-agrees/articleshow/52715262.cms"
    ]
   ],
-  "slug_old": "10000-hour-rule"
+  "slug_old": "10000-hour-rule",
+  "cat": "human-limits"
  }
 ]

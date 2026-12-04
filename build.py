@@ -24,7 +24,8 @@ E = html.escape
 VERSION = dt.datetime.now().strftime('%Y%m%d%H%M')
 TODAY = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)).date().isoformat()
 
-REELS = json.load(open(ROOT / 'reels.json'))
+ALL_REELS = json.load(open(ROOT / 'reels.json'))
+REELS = [r for r in ALL_REELS if r.get('live', True)]   # "live": false = deleted from Instagram/YouTube; hidden, its old links go home
 STORIES = json.load(open(ROOT / 'stories.json')) if (ROOT / 'stories.json').exists() else []
 
 ORG = {'@type': 'Organization', '@id': f'{SITE}/#org', 'name': 'Borrowed Hindsight', 'url': SITE + '/',
@@ -45,39 +46,55 @@ ICONS = {
 CHANNELS = [('instagram', 'Instagram', INSTAGRAM, '@borrowed.hindsight'), ('youtube', 'YouTube', YOUTUBE, 'Shorts'), ('facebook', 'Facebook', FACEBOOK, 'Reels')]
 
 
-def channel_buttons(where):
-    return '<div class="chans">' + ''.join(
-        f'<a class="chan {k}" href="{u}" rel="me noopener" data-ch="{k}" data-where="{where}">{ICONS[k]}<span><b>{n}</b><small>{E(s)}</small></span></a>'
+CATS = {'zero-to-empire': 'Zero to empire', 'small-start-big-result': 'Small start, big result', 'rejected-then-won': 'Rejected, then won',
+        'late-starter': 'Late starters', 'comeback': 'Comebacks', 'human-limits': 'Human limits', 'big-decisions': 'Big decisions',
+        'choices': 'What would you do?'}
+BTN = {'instagram': 'ig', 'youtube': 'yt', 'facebook': 'fb'}
+
+
+def channel_buttons(where, compact=False):
+    return '<div class="btns">' + ''.join(
+        f'<a class="btn {BTN[k]}" href="{u}" rel="me noopener" data-ch="{k}" data-where="{where}">{ICONS[k]}{n}</a>'
         for k, n, u, s in CHANNELS) + '</div>'
 
 
-def page(title, desc, body, path='/', ld=None, noindex=False):
+def page(title, desc, body, path='/', ld=None, noindex=False, cur=''):
     if len(desc) > 158: desc = desc[:155].rsplit(' ', 1)[0] + '…'
     ld_html = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     robots = 'noindex,follow' if noindex else 'index,follow,max-image-preview:large'
-    nav = ('<nav class="nav" aria-label="Main"><a href="/watch/">Watch</a><a class="hide-m" href="/sources/">Sources</a><a class="hide-m" href="/about/">About</a>'
-           f'<a class="cta" href="{INSTAGRAM}" rel="me noopener" data-ch="instagram" data-where="header">Follow</a></nav>')
+    def nl(href, label, cls=''):
+        c = f' class="{cls}"' if cls else ''
+        return f'<a{c} href="{href}"' + (' aria-current="page"' if cur == href else '') + f'>{label}</a>'
+    nav = ('<nav class="nav" aria-label="Main">' + nl('/watch/', 'Watch') + nl('/sources/', 'Sources', 'opt') + nl('/about/', 'About', 'opt')
+           + f'<a class="follow" href="{INSTAGRAM}" rel="me noopener" data-ch="instagram" data-where="header">Follow</a></nav>')
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{SITE}{path}"><link rel="icon" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<meta name="google-site-verification" content="Z8IjOXiZKp3AtpkbKtGYkweQgaNV6yic2UDtFgTTYyk"><meta name="robots" content="{robots}"><meta name="theme-color" content="#1E1640">
+<meta name="google-site-verification" content="Z8IjOXiZKp3AtpkbKtGYkweQgaNV6yic2UDtFgTTYyk"><meta name="robots" content="{robots}"><meta name="theme-color" content="#0F0A24">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Borrowed Hindsight"><meta property="og:locale" content="en_IN">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{SITE}/assets/og.png"><meta property="og:url" content="{SITE}{path}">
 <meta name="twitter:card" content="summary_large_image">{ld_html}
 <link rel="preload" href="/assets/webfonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v={VERSION}">{GA}</head><body>
+<link rel="stylesheet" href="/assets/hub.css?v={VERSION}">{GA}</head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="38" height="38"><span>Borrowed Hindsight</span></a>{nav}</div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>Borrowed Hindsight</span></a>{nav}</div></header>
 <div id="main">{body}</div>
 <footer><div class="wrap"><div class="fgrid">
-<div><div class="fbrand"><img src="/assets/logo.svg" alt="" width="38" height="38">Borrowed Hindsight</div>
-<p>True, sourced stories in short animated Reels, each with one lesson you can borrow.</p></div>
-<div><h2>Watch</h2><ul><li><a href="/watch/">All Reels</a></li><li><a href="/sources/">Sources</a></li></ul></div>
-<div><h2>Follow</h2><ul><li><a href="{INSTAGRAM}" rel="me noopener" data-ch="instagram" data-where="footer">Instagram</a></li><li><a href="{YOUTUBE}" rel="me noopener" data-ch="youtube" data-where="footer">YouTube</a></li><li><a href="{FACEBOOK}" rel="me noopener" data-ch="facebook" data-where="footer">Facebook</a></li></ul></div>
-<div><h2>About</h2><ul><li><a href="/about/">About us</a></li><li><a href="/editorial-standards/">Editorial standards</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li></ul></div></div>
-<p class="fine">© {dt.date.today().year} Borrowed Hindsight. Our Reels are animated with our own cartoon characters (never real likenesses) and narrated with an AI voice; every fact is checked against its sources. General education, not personal or financial advice.</p></div></footer>
-</body></html>'''
+<div><a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>Borrowed Hindsight</span></a>
+<p>True stories of people who started small or failed first, in 45-second animated Reels. One lesson to borrow from each.</p></div>
+<div><h3>Watch</h3><ul><li><a href="/watch/">All Reels</a></li><li><a href="/sources/">Sources</a></li></ul></div>
+<div><h3>Follow</h3><ul><li><a href="{INSTAGRAM}" rel="me noopener" data-ch="instagram" data-where="footer">Instagram</a></li><li><a href="{YOUTUBE}" rel="me noopener" data-ch="youtube" data-where="footer">YouTube</a></li><li><a href="{FACEBOOK}" rel="me noopener" data-ch="facebook" data-where="footer">Facebook</a></li></ul></div>
+<div><h3>About</h3><ul><li><a href="/about/">About us</a></li><li><a href="/editorial-standards/">Editorial standards</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div></div>
+<p class="fine">© {dt.date.today().year} Borrowed Hindsight. Animated with our own cartoon characters, never real likenesses, and narrated with an AI voice. Every fact is checked against its sources. General education, not financial advice.</p></div></footer>
+{FILTER_JS if 'id="grid"' in body else ''}</body></html>'''
+
+
+FILTER_JS = '''<script>(function(){var g=document.getElementById('grid'),q=document.getElementById('q'),bs=[].slice.call(document.querySelectorAll('.filters button')),cat='all',
+cards=[].slice.call(g.children),em=document.querySelector('.empty');function run(){var t=(q.value||'').toLowerCase(),n=0;cards.forEach(function(c){
+var ok=(cat==='all'||c.dataset.cat===cat)&&(!t||c.textContent.toLowerCase().indexOf(t)>-1);c.hidden=!ok;if(ok)n++;});em.style.display=n?'none':'block';}
+bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');cat=b.dataset.cat;run();});});
+q.addEventListener('input',run);})();</script>'''
 
 
 def write(rel, content):
@@ -94,13 +111,12 @@ def redirect(rel, target):
                f'<body><p>This page has moved: <a href="{target}">{E(t)}</a></p></body></html>')
 
 
-def reel_card(r, where='watch'):
+def poster(r, where='watch', chip=True):
     lang = ' lang="hi"' if r.get('lang') == 'hi' else ''
-    src = f'<a class="rsrc" href="/sources/#{E(r["id"])}">Sources</a>' if (r.get('sources') or r.get('source_text')) else ''
-    return (f'<article class="rcard" id="r-{E(r["id"])}"><a class="rthumb" href="{E(r["instagram"])}" rel="noopener" data-ch="instagram" data-where="{where}">'
-            f'<img src="{E(r["thumb"])}" alt="" loading="lazy" width="270" height="480"><span class="rplay" aria-hidden="true">▶</span></a>'
-            f'<div class="rmeta"><h3{lang}><a href="{E(r["instagram"])}" rel="noopener" data-ch="instagram" data-where="{where}">{E(r["title"])}</a></h3>'
-            f'<p><time datetime="{r["date"]}">{fmt(r["date"])}</time>{src}</p></div></article>')
+    c = f'<span class="chip">{E(CATS.get(r.get("cat"), ""))}</span>' if chip and CATS.get(r.get('cat')) else ''
+    return (f'<a class="poster" href="{E(r["instagram"])}" rel="noopener" data-ch="instagram" data-where="{where}" data-cat="{E(r.get("cat", ""))}">'
+            f'<img src="{E(r["thumb"])}" alt="" loading="lazy" width="540" height="960"><span class="play" aria-hidden="true"></span>'
+            f'<span class="meta">{c}<h3{lang}>{E(r["title"])}</h3></span></a>')
 
 
 def fmt(iso):
@@ -108,8 +124,9 @@ def fmt(iso):
     return f'{d.day} {d.strftime("%b %Y")}'
 
 
-def reel_grid(items, where):
-    return '<div class="rgrid">' + ''.join(reel_card(r, where) for r in items) + '</div>'
+def first_sentence(t):
+    m = re.match(r'(.+?[.!?])(\s|$)', t)
+    return m.group(1) if m else t
 
 
 def build():
@@ -120,27 +137,54 @@ def build():
     (OUT / '.nojekyll').write_text('')
 
     # ---------- home ----------
-    home = f'''<main><section class="hero"><div class="wrap">
-<p class="kicker">Short animated Reels · true stories · one lesson each</p>
-<h1>Real people. Real setbacks. <mark>One lesson to borrow.</mark></h1>
-<p class="lead">Borrowed Hindsight turns true stories of people who started small, got rejected or failed first into 45-second animated Reels. Every fact is checked, and every source is listed here.</p>
+    wall = [r for r in REELS if r.get('thumb')]
+    cols = ''.join('<div class="col">' + ''.join(f'<img src="{E(r["thumb"])}" alt="" width="540" height="960" loading="lazy">' for r in (wall[i::3] * 2)[:12]) + '</div>' for i in range(3))
+    seen, lessons = set(), []
+    for r in REELS:
+        if r.get('lesson') and r['lesson'] not in seen:
+            seen.add(r['lesson']); lessons.append(r)
+    lessons = lessons[:6]
+    lcards = ''.join(f'<a class="lesson" href="/sources/#{E(r["id"])}"><span class="tag">borrowed hindsight</span>'
+                     f'<q><span>{E(first_sentence(r["lesson"]))}</span></q><small>From: {E(r.get("story") or r["title"])}</small></a>' for r in lessons)
+    n_hi = sum(1 for r in REELS if r.get('lang') == 'hi')
+    n_src = sum(len(r.get('sources') or []) for r in REELS)
+    home = f'''<main><section class="hero"><div class="wrap"><div>
+<span class="eyebrow"><i></i>New Reels every week</span>
+<h1>Real people. Real setbacks. <span class="hl">One lesson to borrow.</span></h1>
+<p class="lead">True stories of people who started small, got rejected or failed first, told in 45-second animated Reels.</p>
 {channel_buttons('home')}
-</div></section>
-<section class="wrap"><div class="shead"><h2>Latest Reels</h2><a href="/watch/">See all {len(REELS)} →</a></div>{reel_grid(REELS[:6], 'home')}</section>
-<section class="wrap how"><h2>How we make every Reel</h2><ol>
-<li><b>Pick one true story</b> with a lesson anyone can use, from business, sport, science or everyday life.</li>
-<li><b>Check every fact</b> in at least two independent sources. Where sources disagree, we say so.</li>
-<li><b>Animate it</b> with our own cartoon characters (never real likenesses) and narrate it in English or Hinglish.</li>
-<li><b>List the sources</b> for every Reel on our <a href="/sources/">Sources page</a>.</li></ol>
-<p>New Reels go out every week, in the late morning (India time). Follow on the channel you use most.</p></section></main>'''
+<span class="note">every fact checked, every source listed ✓</span></div>
+<div class="wall" aria-hidden="true">{cols}</div></div></section>
+<section class="stats"><div class="wrap">
+<div class="stat"><b>{len(REELS)}</b><span>true stories so far</span></div>
+<div class="stat"><b>45 sec</b><span>is all each one takes</span></div>
+<div class="stat"><b>{n_src}+</b><span>sources checked and listed</span></div>
+<div class="stat"><b>{'English + हिंदी' if n_hi else 'English'}</b><span>and Hinglish</span></div></div></section>
+<section class="sec"><div class="wrap"><div class="shead"><div><h2>Latest Reels</h2><p>Tap a story to watch it on Instagram.</p></div><a href="/watch/">See all →</a></div>
+<div class="rail">{''.join(poster(r, 'home') for r in REELS[:12])}</div></div></section>
+<section class="sec"><div class="wrap"><div class="shead"><div><h2>Lessons worth borrowing</h2><p>The one line each story leaves you with.</p></div><a href="/sources/">All lessons →</a></div>
+<div class="lessons">{lcards}</div></div></section>
+<section class="sec"><div class="wrap"><div class="series"><div><span class="eyebrow"><i></i>The series</span>
+<h2>Borrowed Hindsight #NN</h2><p>A business story told as a mystery. A move that looked strange, or even loss-making, and won anyway. We keep the company's name hidden until the end, then hand you the lesson.</p>
+<a class="btn sun" href="{INSTAGRAM}" rel="me noopener" data-ch="instagram" data-where="series">Watch the series</a></div>
+<div class="paper" aria-hidden="true"><span class="lbl">BORROWED HINDSIGHT #01</span><p>Sabse sasta detergent <mark>₹13/kg</mark> ka tha. Usne <mark>₹3/kg</mark> mein becha… phir bhi India ka No. 1.</p><span class="stamp">KAISE?</span></div></div></div></section>
+<section class="sec"><div class="wrap"><div class="shead"><div><h2>How every Reel is made</h2></div></div><div class="steps">
+<div class="step"><b>One true story</b><span>From business, sport, science or everyday life, with a lesson anyone can use.</span></div>
+<div class="step"><b>Every fact checked</b><span>Each number, date and quote in at least two independent sources.</span></div>
+<div class="step"><b>Our own cartoons</b><span>Animated characters, never real likenesses, narrated in English or Hinglish.</span></div>
+<div class="step"><b>Sources shown</b><span>Listed for every Reel on our <a href="/sources/">Sources page</a>.</span></div></div>
+<div class="cta"><h2>Borrow a lesson every week.</h2><p>Follow us on the app you already use. New Reels go out in the late morning, India time.</p>{channel_buttons('cta')}</div></div></section></main>'''
     write('index.html', page('Borrowed Hindsight: true stories in 45-second Reels',
                              'True, sourced stories of people who started small or failed first, told in short animated Reels on Instagram, YouTube and Facebook. One lesson to borrow from each.',
-                             home, '/', ld=[{'@context': 'https://schema.org', **ORG}, {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Borrowed Hindsight', 'url': SITE + '/'}]))
+                             home, '/', cur='/', ld=[{'@context': 'https://schema.org', **ORG}, {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Borrowed Hindsight', 'url': SITE + '/'}]))
 
     # ---------- watch ----------
-    watch = (f'<main class="wrap"><header class="phead"><h1>Watch every Reel</h1><p class="lead">{len(REELS)} Reels so far, newest first. '
-             'Tap one to watch it on Instagram.</p>' + channel_buttons('watch') + f'</header>{reel_grid(REELS, "watch")}</main>')
-    write('watch/index.html', page('All Borrowed Hindsight Reels', 'Every Borrowed Hindsight Reel, newest first: true stories of setbacks and small starts, each with one lesson to borrow.', watch, '/watch/'))
+    used = [c for c in CATS if any(r.get('cat') == c for r in REELS)]
+    chips = '<button type="button" data-cat="all" aria-pressed="true">All</button>' + ''.join(f'<button type="button" data-cat="{c}" aria-pressed="false">{E(CATS[c])}</button>' for c in used)
+    watch = (f'<main class="wrap"><header class="phead"><h1>Watch every Reel</h1><p>{len(REELS)} true stories, newest first. Tap one to watch it on Instagram.</p>{channel_buttons("watch")}</header>'
+             f'<div class="filters" role="group" aria-label="Filter Reels">{chips}<input id="q" type="search" placeholder="Search a name or company" aria-label="Search Reels"></div>'
+             f'<p class="empty">No Reel matches that yet.</p><div class="grid" id="grid">{"".join(poster(r, "watch") for r in REELS)}</div></main>')
+    write('watch/index.html', page('All Borrowed Hindsight Reels', 'Every Borrowed Hindsight Reel, newest first: true stories of setbacks and small starts, each with one lesson to borrow.', watch, '/watch/', cur='/watch/'))
 
     # ---------- sources ----------
     rows = ''
@@ -149,14 +193,13 @@ def build():
         lang = ' lang="hi"' if r.get('lang') == 'hi' else ''
         items = ''.join(f'<li><a href="{E(u)}" rel="noopener">{E(t)}</a></li>' for t, u in r.get('sources') or [])
         if r.get('source_text'): items += f'<li{lang}>{E(r["source_text"])}</li>'
-        lesson = f'<p class="lesson"><b>The lesson:</b> {E(r["lesson"])}</p>' if r.get('lesson') else ''
-        rows += (f'<section class="src" id="{E(r["id"])}"><h2{lang}>{E(r.get("story") or r["title"])}</h2>'
-                 f'<p class="meta"><time datetime="{r["date"]}">{fmt(r["date"])}</time> · <a href="{E(r["instagram"])}" rel="noopener" data-ch="instagram" data-where="sources">Watch the Reel</a></p>'
-                 f'{lesson}<ul>{items}</ul></section>')
-    sources = ('<main class="wrap narrow legal"><h1>Sources</h1><p class="lead">The sources behind each Reel, newest first. '
-               'We check every number, date and quote in at least two independent sources, and we note it when good sources disagree. '
-               f'Spotted a mistake? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>{rows}</main>')
-    write('sources/index.html', page('Sources for every Reel | Borrowed Hindsight', 'The sources we used for each Borrowed Hindsight Reel, with links, and where sources disagree.', sources, '/sources/'))
+        lesson = f'<p class="lsn">{E(r["lesson"])}</p>' if r.get('lesson') else ''
+        rows += (f'<section class="src" id="{E(r["id"])}"><a href="{E(r["instagram"])}" rel="noopener" data-ch="instagram" data-where="sources"><img src="{E(r["thumb"])}" alt="" loading="lazy" width="84" height="150"></a>'
+                 f'<div><h2{lang}>{E(r.get("story") or r["title"])}</h2><p class="when"><time datetime="{r["date"]}">{fmt(r["date"])}</time> · <a href="{E(r["instagram"])}" rel="noopener" data-ch="instagram" data-where="sources">Watch the Reel</a></p>'
+                 f'{lesson}<ul>{items}</ul></div></section>')
+    sources = ('<main class="read"><h1>Sources</h1><p class="lead">The sources behind each Reel, newest first. We check every number, date and quote in at least two independent sources, '
+               f'and say so when good sources disagree. Spotted a mistake? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>{rows}</main>')
+    write('sources/index.html', page('Sources for every Reel | Borrowed Hindsight', 'The sources we used for each Borrowed Hindsight Reel, with links, and where sources disagree.', sources, '/sources/', cur='/sources/'))
 
     # ---------- about / contact / editorial ----------
     about = f'''<h1>About Borrowed Hindsight</h1>
@@ -168,13 +211,13 @@ def build():
 <li>The narration uses an AI voice. People choose every story and check every fact before it goes out.</li></ul>
 <h2>Who we are</h2><p>Borrowed Hindsight is run by {BYLINE}, an accounting professional in New Delhi, India. Write to us at <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>'''
     write('about/index.html', page('About Borrowed Hindsight', 'Who makes Borrowed Hindsight, why, where to watch our Reels and how every story is checked.',
-                                   f'<main class="wrap narrow legal">{about}</main>', '/about/', ld=[{'@context': 'https://schema.org', '@type': 'AboutPage', 'url': SITE + '/about/', 'about': ORG}]))
+                                   f'<main class="read">{about}</main>', '/about/', ld=[{'@context': 'https://schema.org', '@type': 'AboutPage', 'url': SITE + '/about/', 'about': ORG}]))
     contact = f'''<h1>Contact</h1><p class="lead">Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>. We read every message.</p>
 <ul><li><b>Suggest a story:</b> a true story of someone who started small or failed first, with a source if you have one.</li>
 <li><b>Report a mistake:</b> tell us the Reel and what's wrong; we check and correct it on the <a href="/sources/">Sources page</a>.</li>
 <li><b>Privacy requests:</b> see our <a href="/privacy/">privacy policy</a>.</li></ul>'''
     write('contact/index.html', page('Contact Borrowed Hindsight', 'How to reach Borrowed Hindsight: story suggestions, corrections and privacy requests.',
-                                     f'<main class="wrap narrow legal">{contact}</main>', '/contact/'))
+                                     f'<main class="read">{contact}</main>', '/contact/'))
     ed = f'''<h1>Editorial standards</h1><p class="lead">Every story is true, every number is checked, and every source is shown.</p>
 <h2>What we make</h2><p>Short animated Reels about real people and companies that started small or faced setbacks, each ending with one practical lesson. No political or religious content, nothing that mocks people or groups, no tragedy for entertainment, and no personal financial, investment, legal or career advice.</p>
 <h2>How we check facts</h2><ul><li>Primary and reputable sources: official and company records, major newspapers and magazines, books and official statistics.</li>
@@ -183,17 +226,18 @@ def build():
 <h2>How we use AI</h2><p>AI tools help us research, animate and narrate. People choose every story and check every fact before publishing. Our characters are our own cartoons; we never create fake images of real people.</p>
 <h2 id="corrections">Corrections</h2><p>If we get something wrong, we fix it and note it on the <a href="/sources/">Sources page</a>. Report an error to <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>'''
     write('editorial-standards/index.html', page('Editorial standards | Borrowed Hindsight', 'How Borrowed Hindsight checks facts, uses AI and corrects mistakes.',
-                                                 f'<main class="wrap narrow legal">{ed}</main>', '/editorial-standards/'))
+                                                 f'<main class="read">{ed}</main>', '/editorial-standards/'))
     site_data = ('<p>We do not ask visitors for personal information and show no ads. <b>Analytics.</b> We use Google Analytics to count visits and see which channel links people use. '
                  'It uses cookies and collects data such as pages viewed, approximate location, device and browser; we see only aggregate reports. '
                  'You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out add-on</a>.</p>')
     for name, title in (('privacy', 'Privacy policy'), ('terms', 'Terms of use')):
         body = (ROOT / f'{name}.html').read_text().replace('<!--SITE-DATA-->', site_data)
         write(f'{name}/index.html', page(f'{title} | Borrowed Hindsight', f'{title} for borrowedhindsight.org and the Borrowed Hindsight channels.',
-                                         f'<main class="wrap narrow legal">{body}</main>', f'/{name}/'))
+                                         f'<main class="read">{body}</main>', f'/{name}/'))
     write('404.html', page('Page not found | Borrowed Hindsight', 'Page not found',
-                           f'<main class="wrap"><header class="phead"><h1>We couldn\'t find that page</h1><p class="lead">Our stories now live as short Reels. Start with the latest ones.</p>'
-                           f'<p class="btns"><a class="btn" href="/watch/">Watch the Reels</a><a class="btn ghost" href="/sources/">Sources</a></p></header>{reel_grid(REELS[:6], "404")}</main>', noindex=True))
+                           f'<main class="wrap"><header class="phead"><h1>That page has moved on.</h1><p>Our stories now live as short Reels. Start with the latest ones.</p>'
+                           f'<div class="btns"><a class="btn sun" href="/watch/">Watch the Reels</a><a class="btn ghost" href="/">Home</a></div></header>'
+                           f'<div class="grid">{"".join(poster(r, "404") for r in REELS[:6])}</div></main>', noindex=True))
 
     # ---------- old URLs keep working ----------
     by_slug = {}
@@ -201,7 +245,7 @@ def build():
         if r.get('slug_old'): by_slug[r['slug_old']] = r
     for s in STORIES:
         r = by_slug.get(s['slug'])
-        redirect(f'stories/{s["slug"]}/index.html', f'/sources/#{r["id"]}' if r else '/watch/')
+        redirect(f'stories/{s["slug"]}/index.html', f'/sources/#{r["id"]}' if r else '/')
     for old in ('stories', 'search', 'tools', 'author/manisha-aggarwal', 'tools/rupee-inflation-calculator', 'tools/cagr-calculator', 'tools/goal-sip-planner',
                 'tools/child-education-planner', 'tools/retirement-planner', 'tools/child-marriage-planner', 'tools/home-down-payment-planner',
                 'category/zero-to-empire', 'category/small-start-big-result', 'category/rejected-then-won', 'category/late-starter', 'category/comeback',
